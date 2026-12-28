@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { build, preview } from 'vite'
 
 // Yang paling lama didahulukan. Paling banyak dua sekaligus: tiga sudah dicoba, hasilnya lebih lambat dan uji suara jadi goyah.
-const SEMUA = ['ukuran 1', 'ukuran 2', 'taman3d', 'luring', 'hadiah', 'tokoh', 'hening', 'alur', 'anak', 'pindah', 'tenang']
+const SEMUA = ['ukuran 1', 'ukuran 2', 'taman3d', 'luring', 'hadiah', 'tokoh', 'hening', 'alur', 'anak', 'pindah', 'panduan', 'tenang']
 const [SEKALIGUS, BATAS] = [2, 120_000]
 const diminta = process.argv.slice(2)
 const kenal = new Set([...SEMUA.map((n) => n.split(' ')[0]), 'beban'])

@@ -1,6 +1,6 @@
 # Untai
 
-Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 15 surah, 4 permainan, tokoh hewan dan manusia, jadwal murojaah, taman hadiah 3D, laporan pekanan untuk orang tua, sampai enam anak dalam satu HP, dan kemajuan yang bisa dipindah ke HP lain. Dibuka lewat browser di HP, tablet, atau laptop, tanpa memasang apa pun.
+Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 15 surah, 4 permainan, tokoh hewan dan manusia, jadwal murojaah, taman hadiah 3D, laporan pekanan untuk orang tua, sampai enam anak dalam satu HP, kemajuan yang bisa dipindah ke HP lain, dan panduan bergambar. Dibuka lewat browser di HP, tablet, atau laptop, tanpa memasang apa pun.
 
 | Perintah | Kegunaan |
 |---|---|
@@ -12,6 +12,7 @@ Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 15 surah, 4 per
 | `npm run paket` | Buat `untai-easypanel.zip`, kalau ingin memasang tanpa GitHub |
 | `npm run data -- 114` | Ambil dan cocokkan teks surah nomor 114 |
 | `npm run lembar` | Buat ulang `docs/lembar-periksa-ustadz.pdf` (butuh Chrome atau Edge) |
+| `npm run gambar` | Foto ulang taman 3D untuk halaman Panduan, kalau taman atau hiasannya berubah (butuh Chrome) |
 | `npm run panduan` | Buat ulang gambar panduan memasang ikon di `docs/uji-keluarga` (butuh Chrome atau Edge) |
 
 ## Letak kode
@@ -22,7 +23,8 @@ Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 15 surah, 4 per
 | `src/game` | Aturan permainan, jadwal murojaah, kalender, daftar anak, kode pindah HP, suara ayat (`suara.ts`), efek suara (`efek.ts`), hadiah (`taman.ts`), catatan harian, laporan, dan penyimpanan |
 | `src/tokoh` | Gambar semua tokoh, dunia, dan hiasan. `teman.ts` menentukan hewan untuk tiap surah, `warna.ts` menentukan warna dunianya, `letak.ts` menentukan letak hiasan di taman 2D |
 | `src/taman3d` | Taman 3D dengan Three.js, baru diunduh saat layar Taman dibuka. `hewan.ts` dan `hiasan.ts` berisi bentuknya, `letak.ts` letaknya, `panggung.ts` kamera, sentuhan, dan geraknya. HP yang tidak sanggup memakai taman 2D (`KebunDatar.tsx`) |
-| `src/komponen` | Layar |
+| `src/komponen` | Layar. `Panduan.tsx` berisi panduan untuk orang tua, dan `Cuplikan.tsx` gambarnya: potongan layar dari komponen aslinya, jadi ikut berubah kalau tampilannya berubah |
+| `src/gambar` | Foto taman untuk halaman Panduan |
 | `src/layar.ts` | Perpindahan layar dan tombol kembali |
 | `src/sentuh.ts` | Gambar yang melompat dan berbunyi saat disentuh |
 | `src/bagikan.ts` | Menu berbagi dan papan klip |
@@ -40,6 +42,7 @@ Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 15 surah, 4 per
 | `hadiah` | Hadiah, taman 2D, dan laporan pekanan |
 | `taman3d` | Taman 3D: hadiah, sentuhan, malam, hemat baterai, dan kapan memakai taman 2D |
 | `pindah` | Memindahkan kemajuan ke HP lain |
+| `panduan` | Halaman Panduan: pintunya, daftar isi, dan nama tombol yang disebut harus ada di aplikasi |
 | `luring` | Tanpa internet dan menyimpan suara, memakai suara asli |
 | `hening` | Tidak ada efek suara selama ayat dibacakan |
 | `tokoh` | Tidak ada yang bergerak selama ayat dibacakan atau menutupi teks ayat |

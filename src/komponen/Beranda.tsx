@@ -9,6 +9,7 @@ import { Desa } from '../tokoh/Dunia'
 import { BalonUdara, Bintang, Kupu, Layangan, Lebah, Pelangi, Sentuh, TepiPadang, Umbai } from '../tokoh/Hiasan'
 import { Awan, Bulan, Halaman, Matahari } from '../tokoh/Langit'
 import { Ayah, Bunda, TokohAnak } from '../tokoh/Orang'
+import { Buku } from '../tokoh/Simbol'
 import { teman } from '../tokoh/teman'
 import { warnaDunia } from '../tokoh/warna'
 import { Sarang } from './Sarang'
@@ -30,9 +31,10 @@ type Props = {
   onSetoran: (nomor: number) => void
   onAnak: () => void
   onOrtu: () => void
+  onPanduan: () => void
 }
 
-export function Beranda({ anak, bersaudara, simpanan, hari, hadiah, onTaman, onSurah, onSetoran, onAnak, onOrtu }: Props) {
+export function Beranda({ anak, bersaudara, simpanan, hari, hadiah, onTaman, onSurah, onSetoran, onAnak, onOrtu, onPanduan }: Props) {
   const { kemajuan, murojaah, terakhir } = simpanan
   const isi = (nomor: number) => isiSarang(cariSurah(nomor)!, kemajuan[nomor] ?? {})
   const tempo = SURAH.filter((s) => waktunya(murojaah[s.nomor], hari))
@@ -72,7 +74,8 @@ export function Beranda({ anak, bersaudara, simpanan, hari, hadiah, onTaman, onS
             anak.nama ? <span className="nama-anak">Hai, {anak.nama}!</span> : 'Untai'
           )}
         </h1>
-        {/* Hanya di HP mendatar, karena langit dan balon udaranya tidak muat */}
+        {/* Dua tombol ini hanya di HP mendatar, karena langit, buku, dan balon udaranya tidak muat */}
+        <button type="button" className="tombol-ortu ke-panduan-kecil" onClick={onPanduan}>Panduan</button>
         <button type="button" className={hadiah ? 'tombol-ortu ke-taman-kecil ada' : 'tombol-ortu ke-taman-kecil'} onClick={onTaman}>{hadiah ? 'Hadiah!' : 'Taman'}</button>
         <button type="button" className="tombol-ortu" onClick={onOrtu}>Ayah Bunda</button>
       </header>
@@ -81,6 +84,7 @@ export function Beranda({ anak, bersaudara, simpanan, hari, hadiah, onTaman, onS
         <Sentuh className="surya">{gelap ? <Bulan /> : <Matahari />}</Sentuh>
         <Sentuh className="awan-1"><Awan berwajah /></Sentuh>
         {!gelap && <Sentuh className="layangan"><Layangan /></Sentuh>}
+        <button type="button" className="ke-panduan" onClick={onPanduan}><Buku /><strong>Panduan</strong></button>
         <button type="button" className={hadiah ? 'balon-udara ke-taman ada' : 'balon-udara ke-taman'} onClick={onTaman}>
           <BalonUdara siapa={teman((lanjut ?? SURAH[0]).nomor).siapa} />
           <strong>{hadiah ? 'Hadiah!' : 'Taman'}</strong>

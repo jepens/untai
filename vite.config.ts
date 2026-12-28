@@ -25,7 +25,7 @@ export default defineConfig({
           { src: 'ikon-512-penuh.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2}'] },
     }),
   ],
 })

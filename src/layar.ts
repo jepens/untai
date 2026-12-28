@@ -11,6 +11,8 @@ export type Layar =
   | { nama: 'ortu' }
   | { nama: 'anak' }
   | { nama: 'taman' }
+  /** dariOrtu: halaman Ayah Bunda ada tepat di bawah layar ini dalam riwayat. */
+  | { nama: 'panduan'; dariOrtu: boolean }
   /** Memindahkan kemajuan ke HP lain, atau menerimanya. */
   | { nama: 'kirim' }
   | { nama: 'terima' }
@@ -24,7 +26,7 @@ export type Layar =
   | { nama: 'selesai'; surah: number; latihan: Latihan; catatan: Catatan[] }
 
 const BERANDA: Layar = { nama: 'beranda' }
-const TANPA_SURAH: string[] = ['beranda', 'ortu', 'anak', 'taman', 'profil', 'kirim', 'terima'] satisfies Layar['nama'][]
+const TANPA_SURAH: string[] = ['beranda', 'ortu', 'anak', 'taman', 'panduan', 'profil', 'kirim', 'terima'] satisfies Layar['nama'][]
 /** Banyaknya layar di bawah layar ini dalam riwayat. */
 const dalam = () => Number(history.state?.dalam) || 0
 

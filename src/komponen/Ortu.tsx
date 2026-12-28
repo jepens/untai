@@ -7,11 +7,12 @@ import { JAM_AWAL, berkasIcs, jamSah, tautanGoogle } from '../game/kalender'
 import { sebutHari, tanggalPanjang, type Hari } from '../game/murojaah'
 import type { Simpanan } from '../game/simpanan'
 import { JUMLAH_SUARA, QARI, UKURAN_SUARA, bisaSimpan, hapusSuara, simpanSuara, suaraTersimpan } from '../game/suara'
-import { usePasang } from '../pasang'
 import { Halaman, Matahari } from '../tokoh/Langit'
 import { Ayah, Bunda, TokohAnak } from '../tokoh/Orang'
+import { Buku } from '../tokoh/Simbol'
 import { Atas } from './Atas'
 import { Laporan } from './Laporan'
+import { PasangIkon } from './PasangIkon'
 
 function SuaraPerangkat() {
   const [tersimpan, setTersimpan] = useState<number | null>(null)
@@ -109,28 +110,6 @@ function SuaraPermainan() {
   )
 }
 
-/** Memasang ikon di layar utama. Di iPhone ini penting: Safari bisa menghapus data situs yang lama tidak dibuka. */
-function PasangIkon() {
-  const { terpasang, pasang } = usePasang()
-  if (terpasang) return <p>Untai sudah terpasang di layar utama HP ini.</p>
-  return (
-    <>
-      <p>Pasang ikon Untai di layar utama, supaya bisa dibuka seperti aplikasi biasa dan kemajuannya lebih aman tersimpan.</p>
-      {pasang ? (
-        <div className="aksi kiri"><button type="button" className="tombol utama" onClick={pasang}>Pasang Untai</button></div>
-      ) : (
-        <>
-          <ul className="langkah">
-            <li><strong>iPhone:</strong> di Safari ketuk Bagikan (bisa juga ada di menu di samping alamat), lalu Tambah ke Layar Utama.</li>
-            <li><strong>Android:</strong> di Chrome buka menu titik tiga, lalu Instal atau Tambahkan ke layar utama.</li>
-          </ul>
-          <p>Di iPhone, pasang ikonnya sebelum anak mulai bermain, karena kemajuan di Safari bisa tidak ikut. Kalau sudah terlanjur, bawa lewat Pindah HP di bawah.</p>
-        </>
-      )}
-    </>
-  )
-}
-
 type Props = {
   keluarga: Keluarga
   /** Catatan anak yang sedang dipilih. */
@@ -140,10 +119,11 @@ type Props = {
   onProfil: (id?: number) => void
   onKirim: () => void
   onTerima: () => void
+  onPanduan: () => void
   onKembali: () => void
 }
 
-export function Ortu({ keluarga, simpanan, hari, onPilih, onProfil, onKirim, onTerima, onKembali }: Props) {
+export function Ortu({ keluarga, simpanan, hari, onPilih, onProfil, onKirim, onTerima, onPanduan, onKembali }: Props) {
   const jadwal = SURAH.flatMap((s) => (simpanan.murojaah[s.nomor] ? [{ surah: s, ...simpanan.murojaah[s.nomor] }] : []))
     .sort((a, b) => a.jatuhTempo.localeCompare(b.jatuhTempo))
   const lemah = SURAH.map((s) => ({ surah: s, ayat: ayatLemah(s, simpanan.kemajuan[s.nomor] ?? {}) })).filter((x) => x.ayat.length)
@@ -156,6 +136,11 @@ export function Ortu({ keluarga, simpanan, hari, onPilih, onProfil, onKirim, onT
       <Atas judul="Ayah Bunda" keterangan="Kembali ke beranda" onKembali={onKembali} />
       <Matahari className="surya" />
       <div className="pentas keluarga"><Halaman className="halaman" masjid={false} /><Ayah />{keluarga.daftar.map((a) => <TokohAnak key={a.id} anak={a} />)}<Bunda gaya="melambai" /></div>
+
+      <section className="ajak-panduan">
+        <Buku />
+        <div><p>Cara bermain, menyetor, dan menyiapkan HP, lengkap dengan gambar.</p><button type="button" className="tombol utama" onClick={onPanduan}>Buka panduan</button></div>
+      </section>
 
       <section>
         <h2>Anak</h2>

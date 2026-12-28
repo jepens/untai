@@ -16,6 +16,7 @@ import { Kenalan } from './komponen/Kenalan'
 import { LayarSurah } from './komponen/LayarSurah'
 import { Main } from './komponen/Main'
 import { Ortu } from './komponen/Ortu'
+import { Panduan } from './komponen/Panduan'
 import { PilihAnak } from './komponen/PilihAnak'
 import { Kirim, Terima } from './komponen/Pindah'
 import { Profil } from './komponen/Profil'
@@ -113,9 +114,13 @@ export default function App() {
         onProfil={(id) => buka({ nama: 'profil', id })}
         onKirim={() => buka({ nama: 'kirim' })}
         onTerima={() => buka({ nama: 'terima' })}
+        onPanduan={() => buka({ nama: 'panduan', dariOrtu: true })}
         onKembali={kembali}
       />
     )
+  if (layar.nama === 'panduan')
+    return <Panduan anak={aktif} onOrtu={() => (layar.dariOrtu ? kembali() : buka({ nama: 'ortu' }, 'ganti'))} onMain={pulang} onKembali={kembali} />
+  const kePanduan = () => buka({ nama: 'panduan', dariOrtu: false })
   const hadiah = {
     menunggu: hadiahMenunggu(simpanan.riwayat, simpanan.taman),
     sisa: sisaAyat(simpanan.riwayat, simpanan.taman, hari),
@@ -141,7 +146,7 @@ export default function App() {
     )
   const surah = nomor && cariSurah(nomor)
   if (layar.nama === 'beranda' || !surah) {
-    if (!aktif.rupa) return <Kenalan anak={aktif} onPilih={(rupa) => { bunyikan('kicau'); gantiKeluarga(ubahAnak(keluarga, aktif.id, aktif.nama, aktif.bulu, rupa)) }} />
+    if (!aktif.rupa) return <Kenalan anak={aktif} onPanduan={kePanduan} onPilih={(rupa) => { bunyikan('kicau'); gantiKeluarga(ubahAnak(keluarga, aktif.id, aktif.nama, aktif.bulu, rupa)) }} />
     return (
       <Beranda
         anak={aktif}
@@ -154,6 +159,7 @@ export default function App() {
         onSetoran={(n) => buka({ nama: 'setoran', surah: n, dariSurah: false })}
         onAnak={() => buka({ nama: 'anak' })}
         onOrtu={() => buka({ nama: 'ortu' })}
+        onPanduan={kePanduan}
       />
     )
   }

@@ -14,7 +14,7 @@ await Promise.all(Object.entries(V).filter((_, i) => !process.argv[2] || i % 2 =
     // Suara sengaja digagalkan. Pesannya datang belakangan, jadi ditunggu dulu supaya keadaan tertinggi ikut terukur.
     const tungguPesan = async (n) => { for (let i = 0; i < 120; i++) { if (document.querySelector('.main').textContent.includes('Suara belum bisa')) { gagalSuara++; await jeda(); return } await new Promise((r) => setTimeout(r, 10)) } luput.push(n) }
     const catat = (n, bolehGulir) => { jumlah++; const [x, y] = ukur(); if (x > 0) melebar.push(`${n} ${x}px`); if (!bolehGulir && y > 0) gulir.push([n, y]) }
-    for (const l of [{ nama: 'beranda' }, { nama: 'ortu' }, { nama: 'anak' }, { nama: 'taman' }, { nama: 'profil' }, { nama: 'profil', id: 4 }, { nama: 'kirim' }, { nama: 'terima' }]) { await pergi(l); catat(l.nama, true) }
+    for (const l of [{ nama: 'beranda' }, { nama: 'ortu' }, { nama: 'anak' }, { nama: 'taman' }, { nama: 'panduan', dariOrtu: false }, { nama: 'profil' }, { nama: 'profil', id: 4 }, { nama: 'kirim' }, { nama: 'terima' }]) { await pergi(l); catat(l.nama, true) }
     for (const [s, n] of Object.entries(S)) {
       const surah = +s
       await pergi({ nama: 'surah', surah }); catat(`surah ${s}`, true)

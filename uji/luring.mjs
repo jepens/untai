@@ -15,6 +15,10 @@ const uji = {
   async 'tanpa internet: taman 3D tetap terbuka walaupun belum pernah dibuka'() {
     const p = await buka(b, V, { luring: true }); await siap(p); await p.waitForFunction(async () => { for (const k of await caches.keys()) if ((await (await caches.open(k)).keys()).some((r) => /panggung/.test(r.url))) return true; return false }); await p.context().setOffline(true); await p.evaluate(() => history.pushState({ nama: 'taman' }, '')); await p.reload(); await p.locator('.kebun-3d.siap canvas').waitFor()
   },
+  async 'tanpa internet: panduan terbuka lengkap dengan gambarnya'() {
+    const p = await buka(b, V, { luring: true }); await siap(p); await p.waitForFunction(async () => { for (const k of await caches.keys()) if ((await (await caches.open(k)).keys()).some((r) => /taman.*webp/.test(r.url))) return true; return false }); await p.context().setOffline(true); await p.reload(); await p.getByRole('button', { name: 'Panduan' }).first().click()
+    await p.locator('.foto').scrollIntoViewIfNeeded(); await p.waitForFunction(() => [...document.querySelectorAll('.panduan img')].every((g) => g.complete && g.naturalWidth > 0))
+  },
   async [`simpan ${SUARA} suara, matikan internet, suara tetap berputar, lalu hapus`]() {
     const p = await buka(b, V, { luring: true, tanpaSuara: false }); await siap(p); await p.getByRole('button', { name: 'Ayah Bunda' }).click(); await p.getByRole('button', { name: 'Simpan suara di HP ini' }).click()
     await p.getByText('Semua suara sudah tersimpan').waitFor({ timeout: 45000 })

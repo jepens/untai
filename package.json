@@ -1,7 +1,7 @@
 {
   "name": "untai",
   "private": true,
-  "version": "2.4.0",
+  "version": "2.5.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -14,7 +14,8 @@
     "hp": "vite --host",
     "paket": "node scripts/paket.mjs",
     "lembar": "node scripts/lembar-ustadz.mjs",
-    "panduan": "node scripts/panduan-keluarga.mjs"
+    "panduan": "node scripts/panduan-keluarga.mjs",
+    "gambar": "node scripts/gambar-taman.mjs"
   },
   "dependencies": {
     "@fontsource/andika": "^6.0.0",
