@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Pesan WhatsApp dibuka dengan Notepad
+*.txt text eol=crlf

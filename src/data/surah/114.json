@@ -1,0 +1,106 @@
+{
+  "nomor": 114,
+  "nama": "An-Nas",
+  "arab": "الناس",
+  "artiNama": "Manusia",
+  "ayat": [
+    {
+      "nomor": 1,
+      "kata": [
+        {
+          "teks": "قُلْ"
+        },
+        {
+          "teks": "اَعُوْذُ"
+        },
+        {
+          "teks": "بِرَبِّ"
+        },
+        {
+          "teks": "النَّاسِۙ"
+        }
+      ],
+      "arti": "Katakanlah (Nabi Muhammad), “Aku berlindung kepada Tuhan manusia,"
+    },
+    {
+      "nomor": 2,
+      "kata": [
+        {
+          "teks": "مَلِكِ"
+        },
+        {
+          "teks": "النَّاسِۙ"
+        }
+      ],
+      "arti": "raja manusia,"
+    },
+    {
+      "nomor": 3,
+      "kata": [
+        {
+          "teks": "اِلٰهِ"
+        },
+        {
+          "teks": "النَّاسِۙ"
+        }
+      ],
+      "arti": "sembahan manusia"
+    },
+    {
+      "nomor": 4,
+      "kata": [
+        {
+          "teks": "مِنْ"
+        },
+        {
+          "teks": "شَرِّ"
+        },
+        {
+          "teks": "الْوَسْوَاسِ",
+          "tanda": "ەۙ"
+        },
+        {
+          "teks": "الْخَنَّاسِۖ"
+        }
+      ],
+      "arti": "dari kejahatan (setan) pembisik yang bersembunyi"
+    },
+    {
+      "nomor": 5,
+      "kata": [
+        {
+          "teks": "الَّذِيْ"
+        },
+        {
+          "teks": "يُوَسْوِسُ"
+        },
+        {
+          "teks": "فِيْ"
+        },
+        {
+          "teks": "صُدُوْرِ"
+        },
+        {
+          "teks": "النَّاسِۙ"
+        }
+      ],
+      "arti": "yang membisikkan (kejahatan) ke dalam dada manusia,"
+    },
+    {
+      "nomor": 6,
+      "kata": [
+        {
+          "teks": "مِنَ"
+        },
+        {
+          "teks": "الْجِنَّةِ"
+        },
+        {
+          "teks": "وَالنَّاسِ",
+          "tanda": "ࣖ"
+        }
+      ],
+      "arti": "dari (golongan) jin dan manusia.”"
+    }
+  ]
+}

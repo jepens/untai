@@ -1,0 +1,139 @@
+{
+  "nomor": 1,
+  "nama": "Al-Fatihah",
+  "arab": "الفاتحة",
+  "artiNama": "Pembukaan",
+  "ayat": [
+    {
+      "nomor": 1,
+      "kata": [
+        {
+          "teks": "بِسْمِ"
+        },
+        {
+          "teks": "اللّٰهِ"
+        },
+        {
+          "teks": "الرَّحْمٰنِ"
+        },
+        {
+          "teks": "الرَّحِيْمِ"
+        }
+      ],
+      "arti": "Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang."
+    },
+    {
+      "nomor": 2,
+      "kata": [
+        {
+          "teks": "اَلْحَمْدُ"
+        },
+        {
+          "teks": "لِلّٰهِ"
+        },
+        {
+          "teks": "رَبِّ"
+        },
+        {
+          "teks": "الْعٰلَمِيْنَۙ"
+        }
+      ],
+      "arti": "Segala puji bagi Allah, Tuhan semesta alam"
+    },
+    {
+      "nomor": 3,
+      "kata": [
+        {
+          "teks": "الرَّحْمٰنِ"
+        },
+        {
+          "teks": "الرَّحِيْمِۙ"
+        }
+      ],
+      "arti": "Yang Maha Pengasih lagi Maha Penyayang,"
+    },
+    {
+      "nomor": 4,
+      "kata": [
+        {
+          "teks": "مٰلِكِ"
+        },
+        {
+          "teks": "يَوْمِ"
+        },
+        {
+          "teks": "الدِّيْنِۗ"
+        }
+      ],
+      "arti": "Pemilik hari Pembalasan."
+    },
+    {
+      "nomor": 5,
+      "kata": [
+        {
+          "teks": "اِيَّاكَ"
+        },
+        {
+          "teks": "نَعْبُدُ"
+        },
+        {
+          "teks": "وَاِيَّاكَ"
+        },
+        {
+          "teks": "نَسْتَعِيْنُۗ"
+        }
+      ],
+      "arti": "Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami memohon pertolongan."
+    },
+    {
+      "nomor": 6,
+      "kata": [
+        {
+          "teks": "اِهْدِنَا"
+        },
+        {
+          "teks": "الصِّرَاطَ"
+        },
+        {
+          "teks": "الْمُسْتَقِيْمَۙ"
+        }
+      ],
+      "arti": "Bimbinglah kami ke jalan yang lurus,"
+    },
+    {
+      "nomor": 7,
+      "kata": [
+        {
+          "teks": "صِرَاطَ"
+        },
+        {
+          "teks": "الَّذِيْنَ"
+        },
+        {
+          "teks": "اَنْعَمْتَ"
+        },
+        {
+          "teks": "عَلَيْهِمْ",
+          "tanda": "ەۙ"
+        },
+        {
+          "teks": "غَيْرِ"
+        },
+        {
+          "teks": "الْمَغْضُوْبِ"
+        },
+        {
+          "teks": "عَلَيْهِمْ"
+        },
+        {
+          "teks": "وَلَا"
+        },
+        {
+          "teks": "الضَّاۤلِّيْنَ",
+          "tanda": "ࣖ"
+        }
+      ],
+      "arti": "(yaitu) jalan orang-orang yang telah Engkau beri nikmat, bukan (jalan) mereka yang dimurkai dan bukan (pula jalan) orang-orang yang sesat."
+    }
+  ]
+}

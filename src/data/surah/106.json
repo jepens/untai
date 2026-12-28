@@ -1,0 +1,85 @@
+{
+  "nomor": 106,
+  "nama": "Quraisy",
+  "arab": "قريش",
+  "artiNama": "Quraisy",
+  "ayat": [
+    {
+      "nomor": 1,
+      "kata": [
+        {
+          "teks": "لِاِيْلٰفِ"
+        },
+        {
+          "teks": "قُرَيْشٍۙ"
+        }
+      ],
+      "arti": "Disebabkan oleh kebiasaan orang-orang Quraisy,"
+    },
+    {
+      "nomor": 2,
+      "kata": [
+        {
+          "teks": "اٖلٰفِهِمْ"
+        },
+        {
+          "teks": "رِحْلَةَ"
+        },
+        {
+          "teks": "الشِّتَاۤءِ"
+        },
+        {
+          "teks": "وَالصَّيْفِۚ"
+        }
+      ],
+      "arti": "(yaitu) kebiasaan mereka bepergian pada musim dingin dan musim panas (sehingga mendapatkan banyak keuntungan),"
+    },
+    {
+      "nomor": 3,
+      "kata": [
+        {
+          "teks": "فَلْيَعْبُدُوْا"
+        },
+        {
+          "teks": "رَبَّ"
+        },
+        {
+          "teks": "هٰذَا"
+        },
+        {
+          "teks": "الْبَيْتِۙ"
+        }
+      ],
+      "arti": "maka hendaklah mereka menyembah Tuhan (pemilik) rumah ini (Ka‘bah)"
+    },
+    {
+      "nomor": 4,
+      "kata": [
+        {
+          "teks": "الَّذِيْٓ"
+        },
+        {
+          "teks": "اَطْعَمَهُمْ"
+        },
+        {
+          "teks": "مِّنْ"
+        },
+        {
+          "teks": "جُوْعٍ",
+          "tanda": "ەۙ"
+        },
+        {
+          "teks": "وَّاٰمَنَهُمْ"
+        },
+        {
+          "teks": "مِّنْ"
+        },
+        {
+          "teks": "خَوْفٍ",
+          "tanda": "ࣖ"
+        }
+      ],
+      "arti": "yang telah memberi mereka makanan untuk menghilangkan lapar dan mengamankan mereka dari rasa takut."
+    }
+  ]
+}

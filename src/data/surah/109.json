@@ -1,0 +1,123 @@
+{
+  "nomor": 109,
+  "nama": "Al-Kafirun",
+  "arab": "الكٰفرون",
+  "artiNama": "Orang-Orang kafir",
+  "ayat": [
+    {
+      "nomor": 1,
+      "kata": [
+        {
+          "teks": "قُلْ"
+        },
+        {
+          "teks": "يٰٓاَيُّهَا"
+        },
+        {
+          "teks": "الْكٰفِرُوْنَۙ"
+        }
+      ],
+      "arti": "Katakanlah (Nabi Muhammad), “Wahai orang-orang kafir,"
+    },
+    {
+      "nomor": 2,
+      "kata": [
+        {
+          "teks": "لَآ"
+        },
+        {
+          "teks": "اَعْبُدُ"
+        },
+        {
+          "teks": "مَا"
+        },
+        {
+          "teks": "تَعْبُدُوْنَۙ"
+        }
+      ],
+      "arti": "aku tidak akan menyembah apa yang kamu sembah."
+    },
+    {
+      "nomor": 3,
+      "kata": [
+        {
+          "teks": "وَلَآ"
+        },
+        {
+          "teks": "اَنْتُمْ"
+        },
+        {
+          "teks": "عٰبِدُوْنَ"
+        },
+        {
+          "teks": "مَآ"
+        },
+        {
+          "teks": "اَعْبُدُۚ"
+        }
+      ],
+      "arti": "Kamu juga bukan penyembah apa yang aku sembah."
+    },
+    {
+      "nomor": 4,
+      "kata": [
+        {
+          "teks": "وَلَآ"
+        },
+        {
+          "teks": "اَنَا۠"
+        },
+        {
+          "teks": "عَابِدٌ"
+        },
+        {
+          "teks": "مَّا"
+        },
+        {
+          "teks": "عَبَدْتُّمْۙ"
+        }
+      ],
+      "arti": "Aku juga tidak pernah menjadi penyembah apa yang kamu sembah."
+    },
+    {
+      "nomor": 5,
+      "kata": [
+        {
+          "teks": "وَلَآ"
+        },
+        {
+          "teks": "اَنْتُمْ"
+        },
+        {
+          "teks": "عٰبِدُوْنَ"
+        },
+        {
+          "teks": "مَآ"
+        },
+        {
+          "teks": "اَعْبُدُۗ"
+        }
+      ],
+      "arti": "Kamu tidak pernah (pula) menjadi penyembah apa yang aku sembah."
+    },
+    {
+      "nomor": 6,
+      "kata": [
+        {
+          "teks": "لَكُمْ"
+        },
+        {
+          "teks": "دِيْنُكُمْ"
+        },
+        {
+          "teks": "وَلِيَ"
+        },
+        {
+          "teks": "دِيْنِ",
+          "tanda": "ࣖ"
+        }
+      ],
+      "arti": "Untukmu agamamu dan untukku agamaku.”"
+    }
+  ]
+}

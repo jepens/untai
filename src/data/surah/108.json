@@ -1,0 +1,57 @@
+{
+  "nomor": 108,
+  "nama": "Al-Kausar",
+  "arab": "الكوثر",
+  "artiNama": "Pemberian Yang Banyak",
+  "ayat": [
+    {
+      "nomor": 1,
+      "kata": [
+        {
+          "teks": "اِنَّآ"
+        },
+        {
+          "teks": "اَعْطَيْنٰكَ"
+        },
+        {
+          "teks": "الْكَوْثَرَۗ"
+        }
+      ],
+      "arti": "Sesungguhnya Kami telah memberimu (Nabi Muhammad) nikmat yang banyak."
+    },
+    {
+      "nomor": 2,
+      "kata": [
+        {
+          "teks": "فَصَلِّ"
+        },
+        {
+          "teks": "لِرَبِّكَ"
+        },
+        {
+          "teks": "وَانْحَرْۗ"
+        }
+      ],
+      "arti": "Maka, laksanakanlah salat karena Tuhanmu dan berkurbanlah!"
+    },
+    {
+      "nomor": 3,
+      "kata": [
+        {
+          "teks": "اِنَّ"
+        },
+        {
+          "teks": "شَانِئَكَ"
+        },
+        {
+          "teks": "هُوَ"
+        },
+        {
+          "teks": "الْاَبْتَرُ",
+          "tanda": "ࣖ"
+        }
+      ],
+      "arti": "Sesungguhnya orang yang membencimu, dialah yang terputus (dari rahmat Allah)."
+    }
+  ]
+}

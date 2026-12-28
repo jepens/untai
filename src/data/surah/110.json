@@ -1,0 +1,84 @@
+{
+  "nomor": 110,
+  "nama": "An-Nasr",
+  "arab": "النصر",
+  "artiNama": "Pertolongan",
+  "ayat": [
+    {
+      "nomor": 1,
+      "kata": [
+        {
+          "teks": "اِذَا"
+        },
+        {
+          "teks": "جَاۤءَ"
+        },
+        {
+          "teks": "نَصْرُ"
+        },
+        {
+          "teks": "اللّٰهِ"
+        },
+        {
+          "teks": "وَالْفَتْحُۙ"
+        }
+      ],
+      "arti": "Apabila telah datang pertolongan Allah dan kemenangan"
+    },
+    {
+      "nomor": 2,
+      "kata": [
+        {
+          "teks": "وَرَاَيْتَ"
+        },
+        {
+          "teks": "النَّاسَ"
+        },
+        {
+          "teks": "يَدْخُلُوْنَ"
+        },
+        {
+          "teks": "فِيْ"
+        },
+        {
+          "teks": "دِيْنِ"
+        },
+        {
+          "teks": "اللّٰهِ"
+        },
+        {
+          "teks": "اَفْوَاجًاۙ"
+        }
+      ],
+      "arti": "dan engkau melihat manusia berbondong-bondong masuk agama Allah,"
+    },
+    {
+      "nomor": 3,
+      "kata": [
+        {
+          "teks": "فَسَبِّحْ"
+        },
+        {
+          "teks": "بِحَمْدِ"
+        },
+        {
+          "teks": "رَبِّكَ"
+        },
+        {
+          "teks": "وَاسْتَغْفِرْهُۗ"
+        },
+        {
+          "teks": "اِنَّهٗ"
+        },
+        {
+          "teks": "كَانَ"
+        },
+        {
+          "teks": "تَوَّابًا",
+          "tanda": "ࣖ"
+        }
+      ],
+      "arti": "bertasbihlah dengan memuji Tuhanmu dan mohonlah ampun kepada-Nya. Sesungguhnya Dia Maha Penerima tobat."
+    }
+  ]
+}

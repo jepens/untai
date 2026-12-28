@@ -1,0 +1,108 @@
+{
+  "nomor": 113,
+  "nama": "Al-Falaq",
+  "arab": "الفلق",
+  "artiNama": "Subuh",
+  "ayat": [
+    {
+      "nomor": 1,
+      "kata": [
+        {
+          "teks": "قُلْ"
+        },
+        {
+          "teks": "اَعُوْذُ"
+        },
+        {
+          "teks": "بِرَبِّ"
+        },
+        {
+          "teks": "الْفَلَقِۙ"
+        }
+      ],
+      "arti": "Katakanlah (Nabi Muhammad), “Aku berlindung kepada Tuhan yang (menjaga) fajar (subuh)"
+    },
+    {
+      "nomor": 2,
+      "kata": [
+        {
+          "teks": "مِنْ"
+        },
+        {
+          "teks": "شَرِّ"
+        },
+        {
+          "teks": "مَا"
+        },
+        {
+          "teks": "خَلَقَۙ"
+        }
+      ],
+      "arti": "dari kejahatan (makhluk yang) Dia ciptakan,"
+    },
+    {
+      "nomor": 3,
+      "kata": [
+        {
+          "teks": "وَمِنْ"
+        },
+        {
+          "teks": "شَرِّ"
+        },
+        {
+          "teks": "غَاسِقٍ"
+        },
+        {
+          "teks": "اِذَا"
+        },
+        {
+          "teks": "وَقَبَۙ"
+        }
+      ],
+      "arti": "dari kejahatan malam apabila telah gelap gulita,"
+    },
+    {
+      "nomor": 4,
+      "kata": [
+        {
+          "teks": "وَمِنْ"
+        },
+        {
+          "teks": "شَرِّ"
+        },
+        {
+          "teks": "النَّفّٰثٰتِ"
+        },
+        {
+          "teks": "فِى"
+        },
+        {
+          "teks": "الْعُقَدِۙ"
+        }
+      ],
+      "arti": "dari kejahatan perempuan-perempuan (penyihir) yang meniup pada buhul-buhul (talinya),"
+    },
+    {
+      "nomor": 5,
+      "kata": [
+        {
+          "teks": "وَمِنْ"
+        },
+        {
+          "teks": "شَرِّ"
+        },
+        {
+          "teks": "حَاسِدٍ"
+        },
+        {
+          "teks": "اِذَا"
+        },
+        {
+          "teks": "حَسَدَ",
+          "tanda": "ࣖ"
+        }
+      ],
+      "arti": "dan dari kejahatan orang yang dengki apabila dia dengki.”"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+CARA MENJALANKAN UJI KELUARGA
+
+SEBELUM MENGIRIM UNDANGAN
+[ ] Ustadz sudah memeriksa isinya (docs/lembar-periksa-ustadz.pdf) dan catatannya sudah diperbaiki.
+[ ] Nama dan alamat webnya sudah tetap, dan alamatnya https. Kemajuan anak tersimpan per alamat, jadi alamat tidak boleh berubah selama uji.
+[ ] Anda sudah mencoba sendiri di satu iPhone dan satu HP Android: pasang ikon, putar suara, main satu surah, kirim laporan.
+[ ] Tulisan dalam kurung siku di pesan sudah diganti: [NAMA ANDA], [NAMA USTADZ], [ALAMAT].
+
+URUTAN PESAN
+Hari 0    1-undangan.txt
+          Setelah dibalas: 2-kirim-link.txt bersama panduan-iphone.png ATAU panduan-android.png, sesuai HP-nya.
+Hari 2    Tanyakan apakah ikonnya berhasil dipasang. Yang gagal di sini biasanya tidak akan bilang.
+Hari 7    3-hari-ke-7.txt
+Hari 14   4-hari-ke-14.txt
+
+Undang sekitar 20 keluarga supaya tersisa 10 sampai 15 yang benar-benar mencoba. Usahakan ada iPhone, HP Android murah, anak yang belum lancar membaca Arab, dan anak yang sudah hafal beberapa surah.
+
+MEMBACA HASILNYA (usulan, boleh diubah)
+Laporan hari ke-14 memuat dua minggu sekaligus: "Berlatih" untuk minggu kedua dan "Pekan sebelumnya" untuk minggu pertama.
+
+- Lanjut ke tahap siap jual: lebih dari separuh keluarga masih berlatih minimal 2 hari di minggu kedua. Keluarga yang tidak mengirim laporan dihitung tidak berlatih.
+- Ramai di minggu pertama, sepi di minggu kedua: anak cepat bosan. Lihat jawaban nomor 2 dan 3.
+- "Dengan bantuan" lebih dari separuh ayat: permainannya terlalu sulit.
+- "Masih dibantu" menyebut ayat yang sama di banyak keluarga: latihan untuk ayat itu perlu ditambah.
+- "Disetor: belum ada" di kebanyakan keluarga: orang tua belum paham tombol Setor.
+- Tiga keluarga atau lebih menyebut masalah yang sama: perbaiki dulu sebelum mengundang yang lain.
+
+Simpan semua balasan. Kalau mau dibantu meringkasnya, hapus dulu nama anaknya, lalu tempelkan ke Claude.

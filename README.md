@@ -1,0 +1,67 @@
+# Untai
+
+Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 11 surah, 4 permainan, tokoh hewan dan manusia, jadwal murojaah, taman hadiah, laporan pekanan untuk orang tua, sampai enam anak dalam satu HP, dan kemajuan yang bisa dipindah ke HP lain. Dibuka lewat browser di HP, tablet, atau laptop, tanpa memasang apa pun.
+
+| Perintah | Kegunaan |
+|---|---|
+| `npm run dev` | Buka di komputer ini |
+| `npm run hp` | Buka juga dari HP di Wi-Fi yang sama (pakai alamat "Network") |
+| `npm test` | Tes aturan permainan, jadwal murojaah, kalender, daftar anak, pindah HP, hadiah, laporan, dan data |
+| `npm run uji` | Uji di Chrome sungguhan, sekitar 1,5 menit (butuh Chrome dan internet) |
+| `npm run build` | Buat versi siap pasang di folder `dist` |
+| `npm run paket` | Buat `untai-easypanel.zip` untuk diunggah ke server |
+| `npm run data -- 114` | Ambil dan cocokkan teks surah nomor 114 |
+| `npm run lembar` | Buat ulang `docs/lembar-periksa-ustadz.pdf` (butuh Chrome atau Edge) |
+| `npm run panduan` | Buat ulang gambar panduan memasang ikon di `docs/uji-keluarga` (butuh Chrome atau Edge) |
+
+## Letak kode
+
+| Tempat | Isi |
+|---|---|
+| `src/data` | Teks surah dan urutannya |
+| `src/game` | Aturan permainan, jadwal murojaah, kalender, daftar anak, kode pindah HP, suara ayat (`suara.ts`), efek suara (`efek.ts`), hadiah (`taman.ts`), catatan harian, laporan, dan penyimpanan |
+| `src/tokoh` | Gambar semua tokoh, dunia, dan hiasan. `teman.ts` menentukan hewan untuk tiap surah, `warna.ts` menentukan warna dunianya, `letak.ts` menentukan letak hiasan di taman |
+| `src/komponen` | Layar |
+| `src/layar.ts` | Perpindahan layar dan tombol kembali |
+| `src/sentuh.ts` | Gambar yang melompat dan berbunyi saat disentuh |
+| `src/bagikan.ts` | Menu berbagi dan papan klip |
+| `src/pasang.ts` | Tombol untuk memasang ikon di layar utama |
+| `uji` | Uji di Chrome dengan Playwright. `alat.mjs` berisi alat bersama, `jalankan.mjs` menjalankan semuanya |
+
+## Uji di Chrome
+
+`npm run uji` membangun aplikasinya, membukanya di Chrome, lalu memainkannya seperti anak dan orang tua. Jalankan setelah mengubah layar, gaya, atau suara.
+
+| Uji | Yang diperiksa |
+|---|---|
+| `alur` | Latihan, setor, jadwal murojaah, tombol kembali, dan data yang rusak |
+| `anak` | Beberapa anak dalam satu HP, profil, dan kalender |
+| `hadiah` | Hadiah, taman, dan laporan pekanan |
+| `pindah` | Memindahkan kemajuan ke HP lain |
+| `luring` | Tanpa internet dan menyimpan suara, memakai suara asli |
+| `hening` | Tidak ada efek suara selama ayat dibacakan |
+| `tokoh` | Tidak ada yang bergerak selama ayat dibacakan atau menutupi teks ayat |
+| `tenang` | Pengaturan "kurangi gerakan" di HP |
+| `ukuran` | Semua ayat dan latihan di delapan ukuran layar |
+| `beban` | Pemakaian prosesor saat didiamkan. Hanya mengukur, jadi tidak ikut `npm run uji` |
+
+- Sebagian saja: `npm run uji -- alur anak`.
+- Alamat lain, misalnya wadah Docker: isi variabel `URL_UJI`.
+- Chrome di tempat lain: isi alamat berkasnya di variabel `CHROME`.
+
+## Memasang di VPS (Easypanel)
+
+Pertama kali:
+
+1. Jalankan `npm run paket`. Hasilnya `untai-easypanel.zip`.
+2. Di Easypanel, buka proyek, pilih **New Service**, lalu **App**, dan beri nama `untai`.
+3. Di **Source**, pilih **Upload** dan unggah ZIP-nya.
+4. Di **Build**, pilih **Dockerfile** dengan path `Dockerfile`.
+5. Di **Domains**, tambahkan domainnya dengan port tujuan `80` dan nyalakan HTTPS (Let's Encrypt). Catatan DNS domain itu (jenis A) harus mengarah ke IP VPS.
+6. Tekan **Deploy**.
+
+Memperbarui: jalankan `npm run paket`, unggah ZIP baru, lalu **Deploy**. HP yang sudah pernah membuka Untai memakai versi baru setelah aplikasinya ditutup lalu dibuka lagi. Kemajuan anak tidak berubah.
+
+- **Jangan mengganti alamat setelah dibagikan.** Kemajuan anak tersimpan per alamat, jadi di alamat baru semuanya mulai dari kosong. Kemajuan lama hanya bisa dibawa lewat Pindah HP.
+- Alamatnya harus `https`. Tanpa itu, membuka tanpa internet, menyimpan suara, dan memasang ikon tidak tersedia. Itu sebabnya ketiganya tidak jalan lewat `npm run hp`.
+- Tidak ada database, variabel lingkungan, atau penyimpanan server yang perlu diatur atau dicadangkan.

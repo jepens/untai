@@ -1,0 +1,109 @@
+{
+  "nomor": 111,
+  "nama": "Al-Lahab",
+  "arab": "اللهب",
+  "artiNama": "Api Yang Bergejolak",
+  "ayat": [
+    {
+      "nomor": 1,
+      "kata": [
+        {
+          "teks": "تَبَّتْ"
+        },
+        {
+          "teks": "يَدَآ"
+        },
+        {
+          "teks": "اَبِيْ"
+        },
+        {
+          "teks": "لَهَبٍ"
+        },
+        {
+          "teks": "وَّتَبَّۗ"
+        }
+      ],
+      "arti": "Binasalah kedua tangan Abu Lahab dan benar-benar binasa dia."
+    },
+    {
+      "nomor": 2,
+      "kata": [
+        {
+          "teks": "مَآ"
+        },
+        {
+          "teks": "اَغْنٰى"
+        },
+        {
+          "teks": "عَنْهُ"
+        },
+        {
+          "teks": "مَالُهٗ"
+        },
+        {
+          "teks": "وَمَا"
+        },
+        {
+          "teks": "كَسَبَۗ"
+        }
+      ],
+      "arti": "Tidaklah berguna baginya hartanya dan apa yang dia usahakan."
+    },
+    {
+      "nomor": 3,
+      "kata": [
+        {
+          "teks": "سَيَصْلٰى"
+        },
+        {
+          "teks": "نَارًا"
+        },
+        {
+          "teks": "ذَاتَ"
+        },
+        {
+          "teks": "لَهَبٍۙ"
+        }
+      ],
+      "arti": "Kelak dia akan memasuki api yang bergejolak (neraka),"
+    },
+    {
+      "nomor": 4,
+      "kata": [
+        {
+          "teks": "وَّامْرَاَتُهٗ",
+          "tanda": "ۗ"
+        },
+        {
+          "teks": "حَمَّالَةَ"
+        },
+        {
+          "teks": "الْحَطَبِۚ"
+        }
+      ],
+      "arti": "(begitu pula) istrinya, pembawa kayu bakar (penyebar fitnah)."
+    },
+    {
+      "nomor": 5,
+      "kata": [
+        {
+          "teks": "فِيْ"
+        },
+        {
+          "teks": "جِيْدِهَا"
+        },
+        {
+          "teks": "حَبْلٌ"
+        },
+        {
+          "teks": "مِّنْ"
+        },
+        {
+          "teks": "مَّسَدٍ",
+          "tanda": "ࣖ"
+        }
+      ],
+      "arti": "Di lehernya ada tali dari sabut yang dipintal."
+    }
+  ]
+}

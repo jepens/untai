@@ -1,0 +1,78 @@
+{
+  "nomor": 112,
+  "nama": "Al-Ikhlas",
+  "arab": "الاخلاص",
+  "artiNama": "Ikhlas",
+  "ayat": [
+    {
+      "nomor": 1,
+      "kata": [
+        {
+          "teks": "قُلْ"
+        },
+        {
+          "teks": "هُوَ"
+        },
+        {
+          "teks": "اللّٰهُ"
+        },
+        {
+          "teks": "اَحَدٌۚ"
+        }
+      ],
+      "arti": "Katakanlah (Nabi Muhammad), “Dialah Allah Yang Maha Esa."
+    },
+    {
+      "nomor": 2,
+      "kata": [
+        {
+          "teks": "اَللّٰهُ"
+        },
+        {
+          "teks": "الصَّمَدُۚ"
+        }
+      ],
+      "arti": "Allah tempat meminta segala sesuatu."
+    },
+    {
+      "nomor": 3,
+      "kata": [
+        {
+          "teks": "لَمْ"
+        },
+        {
+          "teks": "يَلِدْ"
+        },
+        {
+          "teks": "وَلَمْ"
+        },
+        {
+          "teks": "يُوْلَدْۙ"
+        }
+      ],
+      "arti": "Dia tidak beranak dan tidak pula diperanakkan"
+    },
+    {
+      "nomor": 4,
+      "kata": [
+        {
+          "teks": "وَلَمْ"
+        },
+        {
+          "teks": "يَكُنْ"
+        },
+        {
+          "teks": "لَّهٗ"
+        },
+        {
+          "teks": "كُفُوًا"
+        },
+        {
+          "teks": "اَحَدٌ",
+          "tanda": "ࣖ"
+        }
+      ],
+      "arti": "serta tidak ada sesuatu pun yang setara dengan-Nya.”"
+    }
+  ]
+}

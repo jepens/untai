@@ -1,0 +1,126 @@
+{
+  "nomor": 107,
+  "nama": "Al-Ma'un",
+  "arab": "الماعون",
+  "artiNama": "Barang Yang Berguna",
+  "ayat": [
+    {
+      "nomor": 1,
+      "kata": [
+        {
+          "teks": "اَرَءَيْتَ"
+        },
+        {
+          "teks": "الَّذِيْ"
+        },
+        {
+          "teks": "يُكَذِّبُ"
+        },
+        {
+          "teks": "بِالدِّيْنِۗ"
+        }
+      ],
+      "arti": "Tahukah kamu (orang) yang mendustakan agama?"
+    },
+    {
+      "nomor": 2,
+      "kata": [
+        {
+          "teks": "فَذٰلِكَ"
+        },
+        {
+          "teks": "الَّذِيْ"
+        },
+        {
+          "teks": "يَدُعُّ"
+        },
+        {
+          "teks": "الْيَتِيْمَۙ"
+        }
+      ],
+      "arti": "Itulah orang yang menghardik anak yatim"
+    },
+    {
+      "nomor": 3,
+      "kata": [
+        {
+          "teks": "وَلَا"
+        },
+        {
+          "teks": "يَحُضُّ"
+        },
+        {
+          "teks": "عَلٰى"
+        },
+        {
+          "teks": "طَعَامِ"
+        },
+        {
+          "teks": "الْمِسْكِيْنِۗ"
+        }
+      ],
+      "arti": "dan tidak menganjurkan untuk memberi makan orang miskin."
+    },
+    {
+      "nomor": 4,
+      "kata": [
+        {
+          "teks": "فَوَيْلٌ"
+        },
+        {
+          "teks": "لِّلْمُصَلِّيْنَۙ"
+        }
+      ],
+      "arti": "Celakalah orang-orang yang melaksanakan salat,"
+    },
+    {
+      "nomor": 5,
+      "kata": [
+        {
+          "teks": "الَّذِيْنَ"
+        },
+        {
+          "teks": "هُمْ"
+        },
+        {
+          "teks": "عَنْ"
+        },
+        {
+          "teks": "صَلَاتِهِمْ"
+        },
+        {
+          "teks": "سَاهُوْنَۙ"
+        }
+      ],
+      "arti": "(yaitu) yang lalai terhadap salatnya,"
+    },
+    {
+      "nomor": 6,
+      "kata": [
+        {
+          "teks": "الَّذِيْنَ"
+        },
+        {
+          "teks": "هُمْ"
+        },
+        {
+          "teks": "يُرَاۤءُوْنَۙ"
+        }
+      ],
+      "arti": "yang berbuat riya,"
+    },
+    {
+      "nomor": 7,
+      "kata": [
+        {
+          "teks": "وَيَمْنَعُوْنَ"
+        },
+        {
+          "teks": "الْمَاعُوْنَ",
+          "tanda": "ࣖ"
+        }
+      ],
+      "arti": "dan enggan (memberi) bantuan."
+    }
+  ]
+}
