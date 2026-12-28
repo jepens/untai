@@ -43,9 +43,9 @@ const uji = {
     cek(JSON.stringify(await baca(p, 'murojaah')) === JSON.stringify(lama), 'Aisyah berubah'); await tekan(p, 'Kembali ke beranda'); await judul(p, 'Hai, Aisyah!'); return p
   },
   async 'anak satu-satunya tidak bisa dihapus'() { const p = await buka(b, V, { layar: { nama: 'profil', id: 1 } }); await tekan(p, 'Simpan'); cek(await p.getByRole('button', { name: /Hapus/ }).count() === 0, 'ada tombol hapus'); return p },
-  async 'daftar anak rusak: aplikasi tetap terbuka dengan kemajuan lama'() { const p = await buka(b, V, { baru: true, isi: { ...CONTOH, 'untai:anak': { daftar: 'x' }, 'untai:pengingat': 5 } }); await tekan(p, 'Perempuan'); await judul(p, 'Untai'); await p.getByRole('button', { name: 'Murojaah An-Nas' }).waitFor(); return p },
+  async 'daftar anak rusak: aplikasi tetap terbuka dengan kemajuan lama'() { const p = await buka(b, V, { baru: true, isi: { ...CONTOH, 'untai:anak': { daftar: 'x' }, 'untai:pengingat': 5 } }); await tekan(p, 'Mulai bermain'); await tekan(p, 'Perempuan'); await judul(p, 'Untai'); await p.getByRole('button', { name: 'Murojaah An-Nas' }).waitFor(); return p },
   async 'kenalan: memilih tokoh sekali, lalu tidak ditanya lagi'() {
-    const p = await buka(b, V, { baru: true }); await judul(p, 'Assalamualaikum!'); await tekan(p, 'Laki-laki'); await judul(p, 'Untai'); cek((await baca(p, 'anak')).daftar[0].rupa === 'putra', 'rupa'); await p.reload(); await judul(p, 'Untai')
+    const p = await buka(b, V, { baru: true }); await tekan(p, 'Mulai bermain'); await judul(p, 'Assalamualaikum!'); await tekan(p, 'Laki-laki'); await judul(p, 'Untai'); cek((await baca(p, 'anak')).daftar[0].rupa === 'putra', 'rupa'); await p.reload(); await judul(p, 'Untai')
     await p.getByText('belum punya sarang').waitFor(); return p
   },
   async 'mengubah tokoh di profil langsung terlihat di beranda'() {

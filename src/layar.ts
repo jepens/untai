@@ -30,6 +30,19 @@ const TANPA_SURAH: string[] = ['beranda', 'ortu', 'anak', 'taman', 'panduan', 'p
 /** Banyaknya layar di bawah layar ini dalam riwayat. */
 const dalam = () => Number(history.state?.dalam) || 0
 
+/**
+ * Panduan pembuka dan beranda memakai tempat yang sama di riwayat, padahal isinya berbeda. Saat halaman dimuat ulang,
+ * browser mengembalikan posisi gulir yang lama. Itu hanya benar kalau isinya masih yang tadi.
+ */
+export function tandaiPembuka(pembuka: boolean) {
+  if (!!history.state?.pembuka !== pembuka) {
+    history.scrollRestoration = 'manual'
+    // Begitu isinya digulir, posisinya milik isi yang sekarang.
+    addEventListener('scroll', () => { history.scrollRestoration = 'auto' }, { once: true })
+  }
+  history.replaceState({ ...history.state, pembuka }, '')
+}
+
 /** Riwayat browser bisa berisi layar dari versi aplikasi yang lama, jadi isinya diperiksa dulu. */
 function bacaRiwayat(awal: Layar): Layar {
   const l = history.state as Layar | null

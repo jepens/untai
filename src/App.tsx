@@ -6,7 +6,7 @@ import { bunyikan } from './game/efek'
 import { hariIni, waktunya, type Hafalan } from './game/murojaah'
 import { catatAyat, catatSetor } from './game/riwayat'
 import {
-  bacaKeluarga, bacaMurojaah, bacaSimpanan, hapusSimpanan, simpanGabungan, simpanKeluarga, simpanKemajuan, simpanMurojaah, simpanRiwayat, simpanTaman, simpanTerakhir,
+  bacaKeluarga, bacaMurojaah, bacaSimpanan, hapusSimpanan, simpanGabungan, simpanKeluarga, simpanKemajuan, simpanMurojaah, simpanRiwayat, simpanSudahPanduan, simpanTaman, simpanTerakhir, sudahPanduan,
   type Simpanan,
 } from './game/simpanan'
 import { siapkanSuara } from './game/suara'
@@ -24,7 +24,7 @@ import { Selesai } from './komponen/Selesai'
 import { Setoran } from './komponen/Setoran'
 import { Taman } from './komponen/Taman'
 import { Tirukan } from './komponen/Tirukan'
-import { useHari, useLayar, type Catatan } from './layar'
+import { tandaiPembuka, useHari, useLayar, type Catatan } from './layar'
 import { teman } from './tokoh/teman'
 
 export default function App() {
@@ -32,14 +32,18 @@ export default function App() {
   const [simpanan, setSimpanan] = useState<Simpanan>(() => bacaSimpanan(keluarga.aktif))
   // Kalau anaknya lebih dari satu, aplikasi dibuka dengan bertanya dulu, supaya kemajuannya tidak tercatat ke saudaranya.
   const { layar, buka, kembali, pulang } = useLayar(keluarga.daftar.length > 1 ? 'anak' : 'beranda')
+  const [panduanDulu, setPanduanDulu] = useState(() => !sudahPanduan())
   const hari = useHari()
   const catatan = useRef<Catatan[]>([])
   const nomor = 'surah' in layar ? layar.surah : null
 
-  // Kurung kurawal wajib: di Chrome baru scrollTo mengembalikan Promise, dan React mengiranya fungsi pembersih.
+  // Tiap layar mulai dari atas. Kecuali yang pertama: kalau halamannya dimuat ulang, browser mengembalikan tempat membaca yang tadi.
+  const tampil = useRef({ layar, panduanDulu })
   useLayoutEffect(() => {
+    if (tampil.current.layar === layar && tampil.current.panduanDulu === panduanDulu) return
+    tampil.current = { layar, panduanDulu }
     window.scrollTo(0, 0)
-  }, [layar])
+  }, [layar, panduanDulu])
 
   useEffect(() => {
     if (nomor) void siapkanSuara(nomor)
@@ -56,6 +60,15 @@ export default function App() {
     if (baru.aktif !== keluarga.aktif) setSimpanan(bacaSimpanan(baru.aktif))
   }
   const pilihAnak = (id: number) => gantiKeluarga({ ...keluarga, aktif: id })
+
+  function lewatiPanduan() {
+    setPanduanDulu(false)
+    simpanSudahPanduan()
+    tandaiPembuka(false)
+  }
+  // Orang tua membaca dan menyiapkan HP dulu, baru anak memilih tokoh. Ikon di iPhone juga harus dipasang sebelum itu.
+  if (panduanDulu && (layar.nama === 'beranda' || layar.nama === 'anak'))
+    return <Panduan key="pembuka" anak={aktif} onOrtu={() => buka({ nama: 'ortu' })} onMain={lewatiPanduan} />
 
   if (layar.nama === 'anak') {
     const ditunggu = keluarga.daftar
@@ -100,7 +113,7 @@ export default function App() {
           setSimpanan(bacaSimpanan(g.keluarga.aktif))
           return true
         }}
-        onBeranda={pulang}
+        onBeranda={() => { lewatiPanduan(); pulang() }}
         onKembali={kembali}
       />
     )
@@ -119,7 +132,7 @@ export default function App() {
       />
     )
   if (layar.nama === 'panduan')
-    return <Panduan anak={aktif} onOrtu={() => (layar.dariOrtu ? kembali() : buka({ nama: 'ortu' }, 'ganti'))} onMain={pulang} onKembali={kembali} />
+    return <Panduan anak={aktif} onOrtu={() => (layar.dariOrtu ? kembali() : buka({ nama: 'ortu' }, 'ganti'))} onMain={() => { lewatiPanduan(); pulang() }} onKembali={kembali} />
   const kePanduan = () => buka({ nama: 'panduan', dariOrtu: false })
   const hadiah = {
     menunggu: hadiahMenunggu(simpanan.riwayat, simpanan.taman),

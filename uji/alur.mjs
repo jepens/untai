@@ -68,7 +68,7 @@ const uji = {
   async 'sarang penuh: beranda mengajak setor'() { const p = await buka(b, V, { isi: { 'untai:kemajuan:112': tuntas(4) } }); await tekan(p, 'Setor ke Ayah Bunda'); await p.getByText('Setor Al-Ikhlas').waitFor(); return p },
   async 'data rusak tidak membuat layar kosong'() {
     const c = await b.newContext({ viewport: V }); const p = await c.newPage(); p.setDefaultTimeout(10000); p.galat = []; p.on('pageerror', (e) => p.galat.push(e.message)); await p.goto(url)
-    await p.evaluate(() => { localStorage['untai:kemajuan:114'] = '{rusak'; localStorage['untai:murojaah'] = 'null'; history.pushState({ nama: 'main', surah: 999, latihan: 'x', dari: 40 }, '') }); await p.reload(); await judul(p, 'Assalamualaikum!'); return p
+    await p.evaluate(() => { localStorage['untai:kemajuan:114'] = '{rusak'; localStorage['untai:murojaah'] = 'null'; history.pushState({ nama: 'main', surah: 999, latihan: 'x', dari: 40 }, '') }); await p.reload(); await tekan(p, 'Mulai bermain'); await judul(p, 'Assalamualaikum!'); return p
   },
   async 'selesai lalu dimuat ulang: hasil tetap ada'() {
     const p = await buka(b, V, { layar: { nama: 'main', surah: 114, latihan: 'hafalan', dari: 4, ke: 1 } }); const s = data(114)

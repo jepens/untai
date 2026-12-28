@@ -54,7 +54,8 @@ type Props = {
   anak: Anak
   onOrtu: () => void
   onMain: () => void
-  onKembali: () => void
+  /** Kosong: panduan tampil sendiri sebelum beranda, jadi tombol mulainya selalu terlihat. */
+  onKembali?: () => void
 }
 
 /** Panduan bergambar untuk orang tua. Angkanya diambil dari aturan permainan, supaya tidak pernah berbeda. */
@@ -70,11 +71,12 @@ export function Panduan({ anak: aktif, onOrtu, onMain, onKembali }: Props) {
     return () => pengamat.disconnect()
   }, [])
   return (
-    <main className="ortu panduan">
+    <main className={`ortu panduan${onKembali ? '' : ' pembuka'}`}>
       <Atas judul="Panduan" keterangan="Kembali" onKembali={onKembali} />
       {jauh && <button type="button" className="ke-daftar-isi" onClick={() => gulir(isi.current!)}>Daftar isi</button>}
       <Matahari className="surya" />
       <div className="pentas keluarga"><Halaman className="halaman" masjid={false} /><Bunda gaya="melambai" /><span className="buku"><Buku /></span><TokohAnak anak={anak} raut="senang" /></div>
+      {!onKembali && <p className="salam-panduan"><strong>Ayah Bunda, kenali Untai sebentar sebelum anak mulai bermain.</strong> Panduan ini bisa dibuka lagi dari gambar buku.</p>}
 
       <nav className="isi-panduan" ref={isi} tabIndex={-1} aria-label="Isi panduan">
         {DAFTAR_ISI.map(({ id, nama, gambar }) => <button type="button" key={id} onClick={() => gulir(document.getElementById(`panduan-${id}`)!)}>{gambar}{nama}</button>)}

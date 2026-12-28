@@ -12,7 +12,8 @@ export const Bintang = ({ jumlah, sudah }: { jumlah: number; sudah: number }) =>
 type Props = {
   judul: string
   keterangan: string
-  onKembali: () => void
+  /** Kosong: layar pembuka, tidak ada tempat untuk kembali. */
+  onKembali?: () => void
   /** Bintang kecil di bawah judul: satu untuk tiap ayat yang dilatih, menyala kalau sudah lewat. */
   langkah?: { jumlah: number; sudah: number }
   children?: ReactNode
@@ -21,9 +22,11 @@ type Props = {
 export function Atas({ judul, keterangan, onKembali, langkah, children }: Props) {
   return (
     <header className="atas">
-      <button type="button" className="kembali" onClick={onKembali} aria-label={keterangan}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" /></svg>
-      </button>
+      {onKembali && (
+        <button type="button" className="kembali" onClick={onKembali} aria-label={keterangan}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" /></svg>
+        </button>
+      )}
       <div>
         <p>{judul}</p>
         {langkah && langkah.jumlah > 1 && <Bintang {...langkah} />}

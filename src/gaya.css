@@ -432,6 +432,8 @@ progress::-moz-progress-bar { background: var(--daun); }
 .panduan .atas { position: sticky; z-index: 3; top: 0; padding-bottom: 6px; background: #a9dcff; box-shadow: 0 0 0 100vmax #a9dcff; clip-path: inset(0 -100vmax); }
 .panduan .keluarga > .buku { flex: 0 0 92px; margin-bottom: 4px; }
 .panduan .surya { z-index: 4; pointer-events: none; }
+.panduan .atas { min-height: calc(68px + env(safe-area-inset-top)); }
+.salam-panduan { margin: 14px 18px 0; text-align: center; }
 .ke-daftar-isi { position: fixed; z-index: 4; top: calc(12px + env(safe-area-inset-top)); right: max(14px, calc(50% - 326px)); min-height: 48px; padding: 6px 18px; border: 3px solid var(--nila); border-radius: 24px; background: var(--kapas); font-weight: 700; cursor: pointer; }
 .panduan :is(section, .isi-panduan) { scroll-margin-top: 84px; }
 .panduan :is(section, .isi-panduan):focus { outline: none; }
@@ -483,6 +485,10 @@ progress::-moz-progress-bar { background: var(--daun); }
 .lipat > :not(summary) { margin: 0 14px 12px; }
 .lipat .langkah-gambar { margin-top: 4px; padding: 0; }
 .penutup-panduan { display: flex; justify-content: center; align-items: end; gap: 16px; margin: 26px 14px 0; } .penutup-panduan .tokoh { width: 84px; } .penutup-panduan .tombol { margin-bottom: 8px; font-size: 1.25rem; }
+.panduan.pembuka { padding-bottom: 0; }
+.pembuka .penutup-panduan { position: sticky; z-index: 3; bottom: 0; align-items: center; margin: 22px 0 0; padding: 8px 14px calc(12px + env(safe-area-inset-bottom)); background: #7dc68f; box-shadow: 0 0 0 100vmax #7dc68f; clip-path: inset(0 -100vmax); }
+.pembuka .penutup-panduan .tokoh { width: 58px; } .pembuka .penutup-panduan .tombol { flex: 0 1 300px; margin: 0; }
+.pembuka :is(button, summary) { scroll-margin-block: 84px 96px; }
 
 .cuplikan { --tinggi: 52px; --lebar: 46px; --sisi: 8px; --huruf: 1.4375rem; --jarak: 26px; --burung: 38px; --kartu: 1.3125rem; --teman: 60px; overflow: hidden; border-radius: 20px; font-size: 1rem; cursor: default; }
 .c-langit { display: grid; gap: 8px; justify-items: center; padding: 36px 8px 0; background: linear-gradient(var(--atas), var(--bawah)); }

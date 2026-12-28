@@ -3,7 +3,7 @@ import { mulai, buka, hari, CONTOH, tuntas } from './alat.mjs'
 const b = await mulai(); const V = { width: 360, height: 740 }
 const tekan = (p, name) => p.getByRole('button', { name, exact: true }).click()
 const cek = (s, m) => { if (!s) throw new Error(m) }
-const semua = (p) => p.evaluate(() => Object.fromEntries(Object.entries({ ...localStorage }).filter(([k]) => !/terakhir$|pengingat$|riwayat$/.test(k)).map(([k, v]) => [k, JSON.parse(v)])))
+const semua = (p) => p.evaluate(() => Object.fromEntries(Object.entries({ ...localStorage }).filter(([k]) => !/terakhir$|pengingat$|riwayat$|panduan$/.test(k)).map(([k, v]) => [k, JSON.parse(v)])))
 // Semua halaman dalam satu Chrome berbagi papan klip, jadi uji yang berjalan bersamaan bisa saling menimpa pesan.
 // Di sini tiap halaman diberi papan klip sendiri. Papan klip yang asli diuji lewat laporan di hadiah.mjs.
 const atur = (c) => c.addInitScript(() => { let isi = ''; navigator.clipboard.writeText = async (t) => { isi = t }; navigator.clipboard.readText = async () => isi })

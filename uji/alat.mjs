@@ -19,12 +19,14 @@ export const CONTOH = {
   'untai:murojaah': { 1: { tingkat: 1, jatuhTempo: hari(3), terakhir: hari(0) }, 114: { tingkat: 0, jatuhTempo: hari(0), terakhir: hari(-1) } }, 'untai:terakhir': { surah: 113, latihan: 'bayangan' },
 }
 /** Membuka layar tertentu langsung lewat riwayat browser. */
-export async function buka(b, viewport, { isi = {}, layar, skala = 1, atur, tanpaSuara = true, baru = false, luring = false, tanpa3d = false } = {}) {
+export async function buka(b, viewport, { isi = {}, layar, skala = 1, atur, tanpaSuara = true, baru = false, pembuka = baru, luring = false, tanpa3d = false } = {}) {
   // Simpanan offline hanya dipasang untuk uji yang memerlukannya. Tanpa itu tiap halaman mengunduh seluruh aplikasi sekali lagi.
   const c = await b.newContext({ viewport, deviceScaleFactor: skala, hasTouch: true, serviceWorkers: luring ? 'allow' : 'block' })
   if (tanpaSuara) await c.route('**/*quranicaudio*/**', (r) => r.fulfill({ status: 404 }))
   // HP tanpa kartu grafis yang layak: taman 2D yang tampil.
   if (tanpa3d) await c.addInitScript(() => { const asli = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (jenis, ...a) { return jenis === 'webgl2' ? null : asli.call(this, jenis, ...a) } })
+  // Panduan tampil sendiri sebelum beranda. Kecuali itu yang diuji, sudah dilewati sejak sebelum aplikasinya terbuka.
+  if (!pembuka) await c.addInitScript(() => { localStorage['untai:panduan'] = 'true' })
   if (atur) await atur(c)
   const p = await c.newPage(); p.setDefaultTimeout(10000); p.galat = []
   p.on('console', (m) => m.type() === 'error' && !/404|ERR_FAILED/.test(m.text()) && p.galat.push(m.text())); p.on('pageerror', (e) => p.galat.push(e.message))
