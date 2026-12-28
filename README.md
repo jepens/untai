@@ -28,6 +28,7 @@ Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 15 surah, 4 per
 | `src/layar.ts` | Perpindahan layar dan tombol kembali |
 | `src/sentuh.ts` | Gambar yang melompat dan berbunyi saat disentuh |
 | `src/bagikan.ts` | Menu berbagi dan papan klip |
+| `src/donasi.ts` | Link donasi. Selama kosong, bagian donasi di halaman Ayah Bunda tidak tampil di versi online |
 | `src/pasang.ts` | Tombol untuk memasang ikon di layar utama |
 | `uji` | Uji di Chrome dengan Playwright. `alat.mjs` berisi alat bersama, `jalankan.mjs` menjalankan semuanya |
 
@@ -37,7 +38,7 @@ Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 15 surah, 4 per
 
 | Uji | Yang diperiksa |
 |---|---|
-| `alur` | Latihan, setor, jadwal murojaah, tombol kembali, dan data yang rusak |
+| `alur` | Latihan, setor, jadwal murojaah, tombol kembali, data yang rusak, dan donasi yang tidak boleh ada di layar anak |
 | `anak` | Beberapa anak dalam satu HP, profil, dan kalender |
 | `hadiah` | Hadiah, taman 2D, dan laporan pekanan |
 | `taman3d` | Taman 3D: hadiah, sentuhan, malam, hemat baterai, dan kapan memakai taman 2D |

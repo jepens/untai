@@ -65,6 +65,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
   background: transparent;
   color: var(--kapas);
   font-weight: 700;
+  text-align: center;
   cursor: pointer;
 }
 .tombol.utama { border-color: var(--kunyit); background: var(--kunyit); color: var(--nila); box-shadow: 0 5px 0 #c98306; }

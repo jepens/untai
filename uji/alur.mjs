@@ -1,4 +1,5 @@
 // Jalur belajar: latihan, setor, jadwal murojaah, tombol kembali, dan data yang rusak.
+import { readFileSync } from 'node:fs'
 import { mulai, buka, data, inti, tuntas, url, CONTOH } from './alat.mjs'
 const b = await mulai(); const V = { width: 360, height: 740 }
 const tekan = (p, name, exact = false) => p.getByRole('button', { name, exact }).click()
@@ -74,6 +75,13 @@ const uji = {
     const p = await buka(b, V, { layar: { nama: 'main', surah: 114, latihan: 'hafalan', dari: 4, ke: 1 } }); const s = data(114)
     for (const [n, a] of s.ayat.slice(4).entries()) { for (const k of a.kata) await pilih(p, k.teks); await tekan(p, n ? 'Lihat hasilnya' : 'Ayat berikutnya') }
     await judul(p, 'Ayat 5 sampai 6 sudah terangkai'); await p.reload(); await judul(p, 'Ayat 5 sampai 6 sudah terangkai'); return p
+  },
+  async 'donasi: hanya di Ayah Bunda, dan hanya kalau link-nya sudah diisi'() {
+    const tautan = /tautan: '([^']*)' }/.exec(readFileSync(new URL('../src/donasi.ts', import.meta.url), 'utf8'))[1], donasi = (p) => p.getByText(/donasi|saweria/i)
+    const p = await buka(b, V, { isi: CONTOH, pembuka: true }); await p.locator('.panduan.pembuka').waitFor(); cek(await donasi(p).count() === 0, 'ada di Panduan'); await tekan(p, 'Mulai bermain'); await p.locator('.dahan').waitFor(); cek(await donasi(p).count() === 0, 'ada di beranda')
+    await tekan(p, 'Ayah Bunda', true); await judul(p, 'Tentang aplikasi ini'); const tombol = p.getByRole('link', { name: /^Donasi lewat/ })
+    if (tautan) cek(await tombol.getAttribute('href') === tautan, 'alamat donasi'); else cek(await donasi(p).count() === 0, 'tampil padahal link-nya kosong')
+    return p
   },
 }
 let buruk = 0

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { SURAH } from '../data/daftar'
+import { DONASI } from '../donasi'
 import { MAKS_ANAK, anakAktif, sebutAnak, type Keluarga } from '../game/anak'
 import { ayatLemah } from '../game/latihan'
 import { aturEfek, bunyikan, efekNyala } from '../game/efek'
@@ -11,6 +12,7 @@ import { Halaman, Matahari } from '../tokoh/Langit'
 import { Ayah, Bunda, TokohAnak } from '../tokoh/Orang'
 import { Buku, Ponsel } from '../tokoh/Simbol'
 import { Atas } from './Atas'
+import { Donasi } from './Donasi'
 import { Laporan } from './Laporan'
 import { PasangIkon } from './PasangIkon'
 
@@ -244,6 +246,8 @@ export function Ortu({ keluarga, simpanan, hari, cadangan, belumIkut, ingatkan, 
         <p>Kemajuan hanya tersimpan di browser ini. Kirim pesannya ke nomor Anda sendiri sesekali, supaya ada cadangan kalau HP hilang atau data browser dihapus.</p>
         {cadangan && <p>Cadangan terakhir dibuat {cadangan === hari ? 'hari ini' : tanggalPanjang(cadangan)}.</p>}
       </section>
+
+      {(DONASI.tautan || import.meta.env.DEV) && <Donasi {...DONASI} />}
 
       <section>
         <h2>Tentang aplikasi ini</h2>
