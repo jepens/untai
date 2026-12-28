@@ -1,6 +1,6 @@
 # Untai
 
-Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 15 surah, 4 permainan, tokoh hewan dan manusia, jadwal murojaah, taman hadiah 3D, laporan pekanan untuk orang tua, sampai enam anak dalam satu HP, kemajuan yang bisa dipindah ke HP lain, dan panduan bergambar yang tampil sendiri saat pertama dibuka. Dibuka lewat browser di HP, tablet, atau laptop, tanpa memasang apa pun.
+Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 15 surah, 4 permainan, tokoh hewan dan manusia, jadwal murojaah, taman hadiah 3D, laporan pekanan untuk orang tua, sampai enam anak dalam satu HP, kemajuan yang bisa dipindah ke HP lain, dan panduan bergambar yang tampil setiap kali dibuka. Dibuka lewat browser di HP, tablet, atau laptop, tanpa memasang apa pun.
 
 | Perintah | Kegunaan |
 |---|---|
@@ -42,7 +42,7 @@ Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 15 surah, 4 per
 | `hadiah` | Hadiah, taman 2D, dan laporan pekanan |
 | `taman3d` | Taman 3D: hadiah, sentuhan, malam, hemat baterai, dan kapan memakai taman 2D |
 | `pindah` | Memindahkan kemajuan ke HP lain |
-| `panduan` | Halaman Panduan: tampil sekali sebelum beranda, pintu lainnya, daftar isi, dan nama tombol yang disebut harus ada di aplikasi |
+| `panduan` | Halaman Panduan: tampil setiap kali dibuka, pintu lainnya, daftar isi, dan nama tombol yang disebut harus ada di aplikasi |
 | `luring` | Tanpa internet dan menyimpan suara, memakai suara asli |
 | `hening` | Tidak ada efek suara selama ayat dibacakan |
 | `tokoh` | Tidak ada yang bergerak selama ayat dibacakan atau menutupi teks ayat |

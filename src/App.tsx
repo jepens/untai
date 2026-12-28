@@ -6,7 +6,7 @@ import { bunyikan } from './game/efek'
 import { hariIni, waktunya, type Hafalan } from './game/murojaah'
 import { catatAyat, catatSetor } from './game/riwayat'
 import {
-  bacaKeluarga, bacaMurojaah, bacaSimpanan, hapusSimpanan, simpanGabungan, simpanKeluarga, simpanKemajuan, simpanMurojaah, simpanRiwayat, simpanSudahPanduan, simpanTaman, simpanTerakhir, sudahPanduan,
+  bacaKeluarga, bacaMurojaah, bacaSimpanan, hapusSimpanan, simpanGabungan, simpanKeluarga, simpanKemajuan, simpanMurojaah, simpanRiwayat, simpanTaman, simpanTerakhir,
   type Simpanan,
 } from './game/simpanan'
 import { siapkanSuara } from './game/suara'
@@ -24,7 +24,7 @@ import { Selesai } from './komponen/Selesai'
 import { Setoran } from './komponen/Setoran'
 import { Taman } from './komponen/Taman'
 import { Tirukan } from './komponen/Tirukan'
-import { tandaiPembuka, useHari, useLayar, type Catatan } from './layar'
+import { dibukaDiDepan, tandaiPembuka, useHari, useLayar, type Catatan } from './layar'
 import { teman } from './tokoh/teman'
 
 export default function App() {
@@ -32,7 +32,7 @@ export default function App() {
   const [simpanan, setSimpanan] = useState<Simpanan>(() => bacaSimpanan(keluarga.aktif))
   // Kalau anaknya lebih dari satu, aplikasi dibuka dengan bertanya dulu, supaya kemajuannya tidak tercatat ke saudaranya.
   const { layar, buka, kembali, pulang } = useLayar(keluarga.daftar.length > 1 ? 'anak' : 'beranda')
-  const [panduanDulu, setPanduanDulu] = useState(() => !sudahPanduan())
+  const [panduanDulu, setPanduanDulu] = useState(dibukaDiDepan)
   const hari = useHari()
   const catatan = useRef<Catatan[]>([])
   const nomor = 'surah' in layar ? layar.surah : null
@@ -63,7 +63,6 @@ export default function App() {
 
   function lewatiPanduan() {
     setPanduanDulu(false)
-    simpanSudahPanduan()
     tandaiPembuka(false)
   }
   // Orang tua membaca dan menyiapkan HP dulu, baru anak memilih tokoh. Ikon di iPhone juga harus dipasang sebelum itu.

@@ -81,9 +81,5 @@ export function hapusSimpanan(anak: number) {
   }
 }
 
-/** Panduan tampil sendiri sebelum beranda, sekali saja di tiap perangkat. */
-export const sudahPanduan = () => baca('panduan') === true
-export const simpanSudahPanduan = () => tulis('panduan', true)
-
 export const bacaKeluarga = () => rapikanKeluarga(baca('anak'))
 export const simpanKeluarga = (isi: Keluarga) => tulis('anak', isi)

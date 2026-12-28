@@ -25,8 +25,8 @@ export async function buka(b, viewport, { isi = {}, layar, skala = 1, atur, tanp
   if (tanpaSuara) await c.route('**/*quranicaudio*/**', (r) => r.fulfill({ status: 404 }))
   // HP tanpa kartu grafis yang layak: taman 2D yang tampil.
   if (tanpa3d) await c.addInitScript(() => { const asli = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (jenis, ...a) { return jenis === 'webgl2' ? null : asli.call(this, jenis, ...a) } })
-  // Panduan tampil sendiri sebelum beranda. Kecuali itu yang diuji, sudah dilewati sejak sebelum aplikasinya terbuka.
-  if (!pembuka) await c.addInitScript(() => { localStorage['untai:panduan'] = 'true' })
+  // Panduan tampil setiap kali aplikasi dibuka. Kecuali itu yang diuji, tombol mulainya langsung ditekan begitu muncul.
+  if (!pembuka) await c.addInitScript(() => new MutationObserver(() => document.querySelector('.pembuka .penutup-panduan .tombol')?.click()).observe(document, { childList: true, subtree: true }))
   if (atur) await atur(c)
   const p = await c.newPage(); p.setDefaultTimeout(10000); p.galat = []
   p.on('console', (m) => m.type() === 'error' && !/404|ERR_FAILED/.test(m.text()) && p.galat.push(m.text())); p.on('pageerror', (e) => p.galat.push(e.message))

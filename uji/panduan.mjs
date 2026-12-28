@@ -1,6 +1,6 @@
-// Halaman Panduan: tampil sendiri sebelum beranda, tiga pintunya, daftar isi, dan isinya yang harus cocok dengan aplikasi.
+// Halaman Panduan: tampil setiap kali aplikasi dibuka, tiga pintunya, daftar isi, dan isinya yang harus cocok dengan aplikasi.
 import { readdirSync, readFileSync } from 'node:fs'
-import { mulai, buka, data, inti, CONTOH } from './alat.mjs'
+import { mulai, buka, data, inti, url, CONTOH } from './alat.mjs'
 const b = await mulai(); const V = { width: 360, height: 740 }, DATAR = { width: 740, height: 360 }
 const LAYAR = { nama: 'panduan', dariOrtu: false }
 const cek = (s, m) => { if (!s) throw new Error(m) }
@@ -10,11 +10,12 @@ const KODE = new URL('../src/komponen/', import.meta.url)
 const pembuka = (p) => p.locator('.panduan.pembuka').waitFor()
 const ditatas = async (p, m) => cek(await p.evaluate(() => scrollY) === 0, m + ' tidak mulai dari atas')
 const uji = {
-  async 'pertama dibuka: panduan, pilih tokoh, lalu Sarang, dan besoknya langsung ke Sarang'() {
+  async 'setiap kali dibuka: panduan dulu, lalu Sarang, dan tokohnya cukup dipilih sekali'() {
     const p = await buka(b, V, { baru: true }); await pembuka(p); cek(await p.getByRole('button', { name: 'Kembali' }).count() === 0, 'ada tombol kembali'); await p.evaluate(() => scrollTo(0, 5000)); await tekan(p, 'Mulai bermain')
-    await p.getByRole('heading', { name: 'Assalamualaikum!' }).waitFor(); await ditatas(p, 'pilih tokoh'); await tekan(p, 'Laki-laki'); await p.locator('.dahan').waitFor(); await p.reload(); await p.locator('.dahan').waitFor(); cek(await p.locator('.panduan').count() === 0, 'panduan muncul lagi'); return p
+    await p.getByRole('heading', { name: 'Assalamualaikum!' }).waitFor(); await ditatas(p, 'pilih tokoh'); await tekan(p, 'Laki-laki'); await p.locator('.dahan').waitFor()
+    for (let i = 0; i < 2; i++) { await p.goto(url); await pembuka(p); await tekan(p, 'Mulai bermain'); await p.locator('.dahan').waitFor() } return p
   },
-  async 'sudah punya kemajuan: panduan sekali, lalu Sarang dengan kemajuannya'() {
+  async 'sudah punya kemajuan: panduan, lalu Sarang dengan kemajuannya'() {
     const p = await buka(b, V, { isi: CONTOH, pembuka: true }); await pembuka(p); await p.evaluate(() => scrollTo(0, document.body.scrollHeight)); await tekan(p, 'Mulai bermain'); await p.getByRole('button', { name: 'Murojaah An-Nas' }).waitFor(); await ditatas(p, 'Sarang'); return p
   },
   async 'beberapa anak: panduan dulu, lalu tetap ditanya siapa yang bermain'() {
@@ -23,13 +24,17 @@ const uji = {
   async 'dari panduan pembuka ke Ayah Bunda, lalu kembali ke panduan'() {
     const p = await buka(b, V, { baru: true }); await pembuka(p); await tekan(p, 'Buka Ayah Bunda'); await p.getByRole('heading', { name: 'Pindah HP' }).waitFor(); await tekan(p, 'Buka panduan'); await terbuka(p); await tekan(p, 'Kembali'); await tekan(p, 'Kembali ke beranda'); await pembuka(p); await tekan(p, 'Mulai bermain'); await p.getByRole('heading', { name: 'Assalamualaikum!' }).waitFor(); return p
   },
-  async 'dimuat ulang ke versi baru saat Sarang tergulir: panduan tetap mulai dari atas'() {
-    const p = await buka(b, V, { baru: true }); await pembuka(p); await tekan(p, 'Mulai bermain'); await tekan(p, 'Perempuan'); await p.locator('.dahan').waitFor(); const y = () => p.evaluate(() => scrollY)
-    // Versi lama yang sedang terbuka di Sarang belum punya penanda panduan. Diulang, karena browser tidak selalu mengembalikan posisi pada saat yang sama.
+  async 'dibuka lagi saat Sarang tergulir: panduan tetap mulai dari atas'() {
+    const p = await buka(b, V, { baru: true }); await pembuka(p); await tekan(p, 'Mulai bermain'); await tekan(p, 'Perempuan'); await p.locator('.dahan').waitFor()
+    // Diulang, karena browser tidak selalu mengembalikan posisi gulir pada saat yang sama. Tanpa penanda (null): halaman yang dibuka dari versi lama.
     // Jedanya lebih dari satu detik: Chrome baru mencatat posisi gulir beberapa saat setelah halaman digulir.
-    for (let i = 0; i < 3; i++) { await p.evaluate(() => { scrollTo(0, 600); delete localStorage['untai:panduan']; history.replaceState(null, '') }); await p.waitForTimeout(1300); await p.reload(); await pembuka(p); await p.waitForTimeout(350); cek(await y() === 0, `panduan terbuka di ${await y()}`)
+    for (let i = 0; i < 4; i++) { await p.evaluate((lama) => { scrollTo(0, 600); if (lama) history.replaceState(null, '') }, i % 2 === 0); await p.waitForTimeout(1300); await p.reload(); await pembuka(p); await p.waitForTimeout(350); await ditatas(p, 'panduan')
       await p.evaluate(() => scrollTo(0, 3000)); await tekan(p, 'Mulai bermain'); await p.locator('.dahan').waitFor(); await ditatas(p, 'Sarang') }
     return p
+  },
+  async 'dimuat ulang di tengah permainan: tetap bermain, dan pulang ke Sarang tanpa panduan'() {
+    const p = await buka(b, V, { isi: CONTOH, pembuka: true }); await tekan(p, 'Mulai bermain'); await p.getByRole('button', { name: /^Al-Ikhlas/ }).click(); await p.getByRole('heading', { name: 'Al-Ikhlas' }).waitFor(); await p.reload(); await p.getByRole('heading', { name: 'Al-Ikhlas' }).waitFor()
+    await tekan(p, 'Kembali ke semua surah'); await p.locator('.dahan').waitFor(); cek(await p.locator('.panduan').count() === 0, 'panduan muncul di tengah bermain'); return p
   },
   async 'kembali dari surah: Sarang tetap di posisi semula'() {
     const p = await buka(b, V, { baru: true }); await pembuka(p); await tekan(p, 'Mulai bermain'); await tekan(p, 'Perempuan'); await p.evaluate(() => scrollTo(0, 500)); await p.waitForTimeout(120); await p.getByRole('button', { name: /^Al-Fil/ }).click(); await p.getByRole('heading', { name: 'Al-Fil' }).waitFor(); await p.goBack(); await p.locator('.dahan').waitFor(); await p.waitForTimeout(300); const y = await p.evaluate(() => scrollY); cek(y === 500, `posisi ${y}`); return p

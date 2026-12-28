@@ -57,6 +57,12 @@ function bacaRiwayat(awal: Layar): Layar {
   return BERANDA
 }
 
+/**
+ * Panduan tampil setiap kali aplikasi dibuka di halaman depannya. Kalau halamannya dimuat ulang di tengah permainan,
+ * anak tetap di permainannya, dan tidak bertemu panduan lagi saat pulang.
+ */
+export const dibukaDiDepan = () => ['beranda', 'anak'].includes(bacaRiwayat(BERANDA).nama)
+
 /** Layar disimpan di riwayat browser, jadi tombol kembali HP berjalan seperti biasa. */
 export function useLayar(awal: Layar['nama'] & ('beranda' | 'anak')) {
   const [layar, setLayar] = useState<Layar>(() => bacaRiwayat({ nama: awal }))
