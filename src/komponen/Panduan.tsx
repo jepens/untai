@@ -167,7 +167,7 @@ export function Panduan({ anak: aktif, onOrtu, onMain, onKembali }: Props) {
           <li><span className="lencana" style={warnaDunia(teman(CONTOH).siapa)}><Benda siapa="tirukan" /></span><span><strong>Suara.</strong> Ketuk <N>Simpan suara di HP ini</N> saat ada Wi-Fi, sekitar {UKURAN_SUARA}. Setelah itu Untai bisa dipakai penuh tanpa internet.</span></li>
           <li><Simbol siapa="lonceng" /><span><strong>Pengingat.</strong> Pilih jamnya di <N>Pengingat murojaah</N>, lalu tambahkan ke kalender HP.</span></li>
           <li><TokohAnak anak={{ ...anak, rupa: anak.rupa === 'putra' ? 'putri' : 'putra', bulu: anak.bulu === 'daun' ? 'laut' : 'daun' }} kepala /><span><strong>Adik atau kakak.</strong> Ketuk <N>Tambah anak</N>, supaya kemajuannya tidak tercampur. Satu HP bisa untuk {MAKS_ANAK} anak.</span></li>
-          <li><Simbol siapa="pesan" /><span><strong>Cadangan.</strong> Kemajuan hanya tersimpan di HP ini. Sesekali ketuk <N>Kirim ke HP lain</N>, lalu kirim pesannya ke nomor sendiri.</span></li>
+          <li><Simbol siapa="pesan" /><span><strong>Cadangan.</strong> Kemajuan hanya tersimpan di HP ini. Ketuk <N>Kirim ke HP lain</N>, lalu kirim pesannya ke nomor sendiri. Untai mengingatkan setelah beberapa kali setor.</span></li>
         </ul>
         <div className="aksi kiri"><button type="button" className="tombol" onClick={onOrtu}>Buka Ayah Bunda</button></div>
       </Bagian>

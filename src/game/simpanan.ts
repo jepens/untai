@@ -1,7 +1,7 @@
 import { SURAH } from '../data/daftar'
 import { rapikanKeluarga, type Keluarga } from './anak'
 import type { Kemajuan, Latihan } from './latihan'
-import type { Hafalan } from './murojaah'
+import type { Hafalan, Hari } from './murojaah'
 import type { Gabungan } from './pindah'
 import type { Riwayat } from './riwayat'
 import { rapikanTaman, type NamaHiasan } from './taman'
@@ -80,6 +80,10 @@ export function hapusSimpanan(anak: number) {
     // Penyimpanan diblokir: memang tidak ada yang tersimpan.
   }
 }
+
+/** Hari terakhir pesan cadangan dikirim atau disalin. Satu untuk semua anak, karena pesannya memuat semuanya. */
+export const bacaCadangan = () => baca<Hari>('cadangan')
+export const simpanCadangan = (hari: Hari) => tulis('cadangan', hari)
 
 export const bacaKeluarga = () => rapikanKeluarga(baca('anak'))
 export const simpanKeluarga = (isi: Keluarga) => tulis('anak', isi)

@@ -18,7 +18,7 @@ Undang sekitar 20 keluarga supaya tersisa 10 sampai 15 yang benar-benar mencoba.
 MEMBACA HASILNYA (usulan, boleh diubah)
 Laporan hari ke-14 memuat dua minggu sekaligus: "Berlatih" untuk minggu kedua dan "Pekan sebelumnya" untuk minggu pertama.
 
-- Lanjut ke tahap siap jual: lebih dari separuh keluarga masih berlatih minimal 2 hari di minggu kedua. Keluarga yang tidak mengirim laporan dihitung tidak berlatih.
+- Lanjut ke tahap siap rilis: lebih dari separuh keluarga masih berlatih minimal 2 hari di minggu kedua. Keluarga yang tidak mengirim laporan dihitung tidak berlatih.
 - Ramai di minggu pertama, sepi di minggu kedua: anak cepat bosan. Lihat jawaban nomor 2 dan 3.
 - "Dengan bantuan" lebih dari separuh ayat: permainannya terlalu sulit.
 - "Masih dibantu" menyebut ayat yang sama di banyak keluarga: latihan untuk ayat itu perlu ditambah.

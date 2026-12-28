@@ -9,7 +9,7 @@ import type { Simpanan } from '../game/simpanan'
 import { JUMLAH_SUARA, QARI, UKURAN_SUARA, bisaSimpan, hapusSuara, simpanSuara, suaraTersimpan } from '../game/suara'
 import { Halaman, Matahari } from '../tokoh/Langit'
 import { Ayah, Bunda, TokohAnak } from '../tokoh/Orang'
-import { Buku } from '../tokoh/Simbol'
+import { Buku, Ponsel } from '../tokoh/Simbol'
 import { Atas } from './Atas'
 import { Laporan } from './Laporan'
 import { PasangIkon } from './PasangIkon'
@@ -115,6 +115,11 @@ type Props = {
   /** Catatan anak yang sedang dipilih. */
   simpanan: Simpanan
   hari: Hari
+  /** Hari cadangan terakhir dibuat, dan jumlah setoran sesudahnya. */
+  cadangan?: Hari
+  belumIkut: number
+  /** Sudah waktunya diingatkan membuat cadangan. */
+  ingatkan: boolean
   onPilih: (id: number) => void
   onProfil: (id?: number) => void
   onKirim: () => void
@@ -123,7 +128,7 @@ type Props = {
   onKembali: () => void
 }
 
-export function Ortu({ keluarga, simpanan, hari, onPilih, onProfil, onKirim, onTerima, onPanduan, onKembali }: Props) {
+export function Ortu({ keluarga, simpanan, hari, cadangan, belumIkut, ingatkan, onPilih, onProfil, onKirim, onTerima, onPanduan, onKembali }: Props) {
   const jadwal = SURAH.flatMap((s) => (simpanan.murojaah[s.nomor] ? [{ surah: s, ...simpanan.murojaah[s.nomor] }] : []))
     .sort((a, b) => a.jatuhTempo.localeCompare(b.jatuhTempo))
   const lemah = SURAH.map((s) => ({ surah: s, ayat: ayatLemah(s, simpanan.kemajuan[s.nomor] ?? {}) })).filter((x) => x.ayat.length)
@@ -136,6 +141,17 @@ export function Ortu({ keluarga, simpanan, hari, onPilih, onProfil, onKirim, onT
       <Atas judul="Ayah Bunda" keterangan="Kembali ke beranda" onKembali={onKembali} />
       <Matahari className="surya" />
       <div className="pentas keluarga"><Halaman className="halaman" masjid={false} /><Ayah />{keluarga.daftar.map((a) => <TokohAnak key={a.id} anak={a} />)}<Bunda gaya="melambai" /></div>
+
+      {ingatkan && (
+        <section className="ajak-panduan">
+          <Ponsel />
+          <div>
+            <h2>Simpan cadangan, yuk</h2>
+            <p>{cadangan ? `Sudah ${belumIkut} kali setor sejak cadangan terakhir.` : `Sudah ${belumIkut} kali setor, dan belum ada cadangannya.`} Kirim ke nomor Anda sendiri, untuk berjaga kalau HP hilang.</p>
+            <button type="button" className="tombol utama" onClick={onKirim}>Kirim cadangan</button>
+          </div>
+        </section>
+      )}
 
       <section className="ajak-panduan">
         <Buku />
@@ -219,13 +235,14 @@ export function Ortu({ keluarga, simpanan, hari, onPilih, onProfil, onKirim, onT
       </section>
 
       <section>
-        <h2>Pindah HP</h2>
+        <h2>Cadangan dan pindah HP</h2>
         <p>Kemajuan{banyak ? ' semua anak' : ''} bisa dibawa ke HP lain lewat pesan, misalnya WhatsApp.</p>
         <div className="aksi kiri">
           <button type="button" className="tombol" onClick={onKirim}>Kirim ke HP lain</button>
           <button type="button" className="tombol" onClick={onTerima}>Terima dari HP lain</button>
         </div>
-        <p>Kemajuan hanya tersimpan di browser ini. Kirim pesannya ke nomor Anda sendiri sesekali, supaya ada cadangan kalau HP hilang atau riwayat browser dihapus.</p>
+        <p>Kemajuan hanya tersimpan di browser ini. Kirim pesannya ke nomor Anda sendiri sesekali, supaya ada cadangan kalau HP hilang atau data browser dihapus.</p>
+        {cadangan && <p>Cadangan terakhir dibuat {cadangan === hari ? 'hari ini' : tanggalPanjang(cadangan)}.</p>}
       </section>
 
       <section>

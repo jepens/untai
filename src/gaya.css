@@ -110,7 +110,8 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .papan h1 { min-width: 0; font-size: 2.25rem; line-height: 1.1; }
 .nama-anak { display: block; font-size: clamp(1.1875rem, 6.4vw, 1.625rem); line-height: 1.15; overflow-wrap: break-word; }
 .utuh { white-space: nowrap; }
-.tombol-ortu { flex: none; min-height: 48px; padding: 6px 18px; border: 3px solid var(--nila); border-radius: 24px; background: none; font-weight: 700; cursor: pointer; }
+.tombol-ortu { position: relative; flex: none; min-height: 48px; padding: 6px 18px; border: 3px solid var(--nila); border-radius: 24px; background: none; font-weight: 700; cursor: pointer; }
+.tombol-ortu.ingat::after { content: ''; position: absolute; top: 5px; right: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--secang); }
 :is(.beranda, .kenalan, .pilih-anak, .ortu, .taman)::before { content: ''; position: fixed; inset: 0; z-index: -2; background: linear-gradient(#a9dcff, #dff2ff 34%, #fff3d9 72%); }
 .beranda.malam::before { background: linear-gradient(#bdb6f6, #e2dcff 34%, #ffe9e2 72%); }
 .desa { position: fixed; z-index: -1; left: 50%; bottom: 120px; height: 250px; transform: translateX(-50%); overflow: visible; }
@@ -428,6 +429,7 @@ progress::-moz-progress-bar { background: var(--daun); }
 
 /* Panduan: gambarnya potongan layar dari komponen aslinya (Cuplikan.tsx), tidak bisa ditekan. */
 .ajak-panduan > div { display: grid; gap: 10px; justify-items: start; }
+.ajak-panduan h2 { margin: 0; }
 .ortu .ajak-panduan { grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 14px; }
 .panduan .atas { position: sticky; z-index: 3; top: 0; padding-bottom: 6px; background: #a9dcff; box-shadow: 0 0 0 100vmax #a9dcff; clip-path: inset(0 -100vmax); }
 .panduan .keluarga > .buku { flex: 0 0 92px; margin-bottom: 4px; }

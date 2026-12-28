@@ -2,15 +2,18 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { SURAH, cariSurah } from './data/daftar'
 import { anakAktif, hapusAnak, tambahAnak, ubahAnak, warnaBulu, type Keluarga } from './game/anak'
 import type { Latihan } from './game/latihan'
+import { BATAS_SETOR, setorBelumIkut } from './game/cadangan'
 import { bunyikan } from './game/efek'
 import { hariIni, waktunya, type Hafalan } from './game/murojaah'
 import { catatAyat, catatSetor } from './game/riwayat'
 import {
-  bacaKeluarga, bacaMurojaah, bacaSimpanan, hapusSimpanan, simpanGabungan, simpanKeluarga, simpanKemajuan, simpanMurojaah, simpanRiwayat, simpanTaman, simpanTerakhir,
+  bacaCadangan, bacaKeluarga, bacaMurojaah, bacaSimpanan, hapusSimpanan, simpanCadangan, simpanGabungan, simpanKeluarga, simpanKemajuan, simpanMurojaah, simpanRiwayat, simpanTaman, simpanTerakhir,
   type Simpanan,
 } from './game/simpanan'
+import { kosongkah } from './game/pindah'
 import { siapkanSuara } from './game/suara'
 import { ambilHadiah, hadiahMenunggu, sisaAyat } from './game/taman'
+import { jagaData } from './jaga'
 import { Beranda } from './komponen/Beranda'
 import { Kenalan } from './komponen/Kenalan'
 import { LayarSurah } from './komponen/LayarSurah'
@@ -33,6 +36,7 @@ export default function App() {
   // Kalau anaknya lebih dari satu, aplikasi dibuka dengan bertanya dulu, supaya kemajuannya tidak tercatat ke saudaranya.
   const { layar, buka, kembali, pulang } = useLayar(keluarga.daftar.length > 1 ? 'anak' : 'beranda')
   const [panduanDulu, setPanduanDulu] = useState(dibukaDiDepan)
+  const [cadangan, setCadangan] = useState(bacaCadangan)
   const hari = useHari()
   const catatan = useRef<Catatan[]>([])
   const nomor = 'surah' in layar ? layar.surah : null
@@ -100,7 +104,12 @@ export default function App() {
     )
   }
   const milik = (id: number) => (id === aktif.id ? simpanan : bacaSimpanan(id))
-  if (layar.nama === 'kirim') return <Kirim keluarga={keluarga} milik={milik} hari={hari} onKembali={kembali} />
+  if (layar.nama === 'kirim') return <Kirim keluarga={keluarga} milik={milik} hari={hari} onJadi={() => { setCadangan(hariIni()); simpanCadangan(hariIni()) }} onKembali={kembali} />
+  const pengingat = () => {
+    const semua = keluarga.daftar.map((a) => milik(a.id))
+    const belumIkut = setorBelumIkut(semua.map((s) => s.riwayat), cadangan, hari)
+    return { belumIkut, ingatkan: belumIkut >= BATAS_SETOR && !semua.every(kosongkah) }
+  }
   if (layar.nama === 'terima')
     return (
       <Terima
@@ -122,6 +131,8 @@ export default function App() {
         keluarga={keluarga}
         simpanan={simpanan}
         hari={hari}
+        cadangan={cadangan}
+        {...pengingat()}
         onPilih={pilihAnak}
         onProfil={(id) => buka({ nama: 'profil', id })}
         onKirim={() => buka({ nama: 'kirim' })}
@@ -166,6 +177,7 @@ export default function App() {
         simpanan={simpanan}
         hari={hari}
         hadiah={hadiah.menunggu}
+        ingatkan={pengingat().ingatkan}
         onTaman={hadiah.onTaman}
         onSurah={(n) => { bunyikan(teman(n).siapa); buka({ nama: 'surah', surah: n }) }}
         onSetoran={(n) => buka({ nama: 'setoran', surah: n, dariSurah: false })}
@@ -179,6 +191,7 @@ export default function App() {
   const kemajuan = simpanan.kemajuan[surah.nomor] ?? {}
 
   function mulai(latihan: Latihan, dari: number, cara: 'baru' | 'ganti' = 'baru') {
+    jagaData()
     catatan.current = []
     const terakhir = { surah: nomor!, latihan }
     setSimpanan({ ...simpanan, terakhir })
@@ -187,6 +200,7 @@ export default function App() {
   }
 
   function catatHafalan(h: Hafalan | undefined, lancar: boolean | undefined) {
+    jagaData()
     const murojaah = { ...simpanan.murojaah }
     if (h) murojaah[nomor!] = h
     else delete murojaah[nomor!]

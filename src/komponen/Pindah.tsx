@@ -16,27 +16,28 @@ function DaftarAnak({ isi }: { isi: (Anak & { ket: string })[] }) {
   )
 }
 
-export function Kirim({ keluarga, milik, hari, onKembali }: { keluarga: Keluarga; milik: Milik; hari: Hari; onKembali: () => void }) {
+export function Kirim({ keluarga, milik, hari, onJadi, onKembali }: { keluarga: Keluarga; milik: Milik; hari: Hari; onJadi: () => void; onKembali: () => void }) {
   const anak = keluarga.daftar.map((a) => ({ ...a, catatan: milik(a.id) }))
   const pesan = susunPesan(anak.map(sebutAnak), tanggalPanjang(hari), buatKode(anak.map((a) => ({ nama: a.nama, bulu: a.bulu, rupa: a.rupa, ...a.catatan }))))
 
   if (anak.every((a) => kosongkah(a.catatan)))
     return (
       <main className="ortu">
-        <Atas judul="Kirim ke HP lain" keterangan="Kembali ke Ayah Bunda" onKembali={onKembali} />
+        <Atas judul="Kirim kemajuan" keterangan="Kembali ke Ayah Bunda" onKembali={onKembali} />
         <section><p>Belum ada kemajuan yang bisa dikirim dari HP ini.</p></section>
       </main>
     )
   return (
     <main className="ortu">
-      <Atas judul="Kirim ke HP lain" keterangan="Kembali ke Ayah Bunda" onKembali={onKembali} />
+      <Atas judul="Kirim kemajuan" keterangan="Kembali ke Ayah Bunda" onKembali={onKembali} />
       <section>
         <p>Kemajuan ini dikirim sebagai pesan berisi kode. Kirim ke nomor Anda sendiri atau ke HP keluarga, karena nama anak ada di dalamnya.</p>
         <DaftarAnak isi={anak.map((a) => ({ ...a, nama: sebutAnak(a), ket: ringkas(a.catatan) }))} />
-        <KirimTeks sebut="pesan" teks={pesan} />
+        <KirimTeks sebut="pesan" teks={pesan} onJadi={onJadi} />
       </section>
       <section>
-        <h2>Di HP yang baru</h2>
+        <h2>Memakai pesannya</h2>
+        <p>Di HP yang baru, atau di HP ini kalau kemajuannya hilang:</p>
         <ol>
           <li>Buka Untai dari alamat yang sama.</li>
           <li>Salin seluruh pesan tadi.</li>

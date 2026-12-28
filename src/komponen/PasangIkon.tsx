@@ -50,7 +50,7 @@ export function PasangIkon() {
               </ol>
             </details>
           ))}
-          <p>Di iPhone, pasang ikonnya sebelum anak mulai bermain, karena kemajuan di Safari bisa tidak ikut. Kalau sudah terlanjur, bawa lewat Pindah HP di halaman Ayah Bunda.</p>
+          <p>Di iPhone, pasang ikonnya sebelum anak mulai bermain, karena kemajuan di Safari bisa tidak ikut. Kalau sudah terlanjur, bawa lewat bagian Cadangan dan pindah HP di halaman Ayah Bunda.</p>
         </>
       )}
     </>

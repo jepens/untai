@@ -1,11 +1,13 @@
 /** Menu berbagi HP (WhatsApp dan lainnya). Di sebagian browser tidak ada, jadi selalu sediakan juga tombol Salin. */
 export const bisaBagikan = typeof navigator.share === 'function'
 
-export async function bagikan(teks: string) {
+/** false kalau menunya ditutup tanpa memilih. */
+export async function bagikan(teks: string): Promise<boolean> {
   try {
     await navigator.share({ text: teks })
+    return true
   } catch {
-    // Menu ditutup tanpa memilih. Tidak ada yang perlu diberitahukan.
+    return false
   }
 }
 

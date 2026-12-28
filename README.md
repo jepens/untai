@@ -1,12 +1,12 @@
 # Untai
 
-Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 15 surah, 4 permainan, tokoh hewan dan manusia, jadwal murojaah, taman hadiah 3D, laporan pekanan untuk orang tua, sampai enam anak dalam satu HP, kemajuan yang bisa dipindah ke HP lain, dan panduan bergambar yang tampil setiap kali dibuka. Dibuka lewat browser di HP, tablet, atau laptop, tanpa memasang apa pun.
+Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 15 surah, 4 permainan, tokoh hewan dan manusia, jadwal murojaah, taman hadiah 3D, laporan pekanan untuk orang tua, sampai enam anak dalam satu HP, kemajuan yang bisa dicadangkan dan dipindah ke HP lain, dan panduan bergambar yang tampil setiap kali dibuka. Dibuka lewat browser di HP, tablet, atau laptop, tanpa memasang apa pun.
 
 | Perintah | Kegunaan |
 |---|---|
 | `npm run dev` | Buka di komputer ini |
 | `npm run hp` | Buka juga dari HP di Wi-Fi yang sama (pakai alamat "Network") |
-| `npm test` | Tes aturan permainan, jadwal murojaah, kalender, daftar anak, pindah HP, hadiah, laporan, data, serta bentuk dan letak isi taman 3D |
+| `npm test` | Tes aturan permainan, jadwal murojaah, kalender, daftar anak, pindah HP, pengingat cadangan, hadiah, laporan, data, serta bentuk dan letak isi taman 3D |
 | `npm run uji` | Uji di Chrome sungguhan, sekitar 2 menit (butuh Chrome dan internet) |
 | `npm run build` | Buat versi siap pasang di folder `dist` |
 | `npm run paket` | Buat `untai-easypanel.zip`, kalau ingin memasang tanpa GitHub |
@@ -20,7 +20,7 @@ Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 15 surah, 4 per
 | Tempat | Isi |
 |---|---|
 | `src/data` | Teks surah dan urutannya |
-| `src/game` | Aturan permainan, jadwal murojaah, kalender, daftar anak, kode pindah HP, suara ayat (`suara.ts`), efek suara (`efek.ts`), hadiah (`taman.ts`), catatan harian, laporan, dan penyimpanan |
+| `src/game` | Aturan permainan, jadwal murojaah, kalender, daftar anak, kode pindah HP, pengingat cadangan, suara ayat (`suara.ts`), efek suara (`efek.ts`), hadiah (`taman.ts`), catatan harian, laporan, dan penyimpanan |
 | `src/tokoh` | Gambar semua tokoh, dunia, dan hiasan. `teman.ts` menentukan hewan untuk tiap surah, `warna.ts` menentukan warna dunianya, `letak.ts` menentukan letak hiasan di taman 2D |
 | `src/taman3d` | Taman 3D dengan Three.js, baru diunduh saat layar Taman dibuka. `hewan.ts` dan `hiasan.ts` berisi bentuknya, `letak.ts` letaknya, `panggung.ts` kamera, sentuhan, dan geraknya. HP yang tidak sanggup memakai taman 2D (`KebunDatar.tsx`) |
 | `src/komponen` | Layar. `Panduan.tsx` berisi panduan untuk orang tua, dan `Cuplikan.tsx` gambarnya: potongan layar dari komponen aslinya, jadi ikut berubah kalau tampilannya berubah |
@@ -41,7 +41,7 @@ Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 15 surah, 4 per
 | `anak` | Beberapa anak dalam satu HP, profil, dan kalender |
 | `hadiah` | Hadiah, taman 2D, dan laporan pekanan |
 | `taman3d` | Taman 3D: hadiah, sentuhan, malam, hemat baterai, dan kapan memakai taman 2D |
-| `pindah` | Memindahkan kemajuan ke HP lain |
+| `pindah` | Memindahkan kemajuan ke HP lain, pengingat cadangan, dan permintaan supaya browser menjaga datanya |
 | `panduan` | Halaman Panduan: tampil setiap kali dibuka, pintu lainnya, daftar isi, dan nama tombol yang disebut harus ada di aplikasi |
 | `luring` | Tanpa internet dan menyimpan suara, memakai suara asli |
 | `hening` | Tidak ada efek suara selama ayat dibacakan |
@@ -67,7 +67,7 @@ Pertama kali:
 Memperbarui: tekan **Deploy** lagi setelah kode barunya ada di GitHub. HP yang sudah pernah membuka Untai memakai versi baru setelah aplikasinya ditutup lalu dibuka lagi. Kemajuan anak tidak berubah.
 
 - **Biarkan Auto Deploy mati**, supaya versi baru tidak muncul di HP keluarga sebelum sempat dicoba.
-- **Jangan mengganti alamat setelah dibagikan.** Kemajuan anak tersimpan per alamat, jadi di alamat baru semuanya mulai dari kosong. Kemajuan lama hanya bisa dibawa lewat Pindah HP.
+- **Jangan mengganti alamat setelah dibagikan.** Kemajuan anak tersimpan per alamat, jadi di alamat baru semuanya mulai dari kosong. Kemajuan lama hanya bisa dibawa lewat **Kirim ke HP lain** di halaman Ayah Bunda.
 - Alamatnya harus `https`. Tanpa itu, membuka tanpa internet, menyimpan suara, dan memasang ikon tidak tersedia. Itu sebabnya ketiganya tidak jalan lewat `npm run hp`.
 - Tidak ada database, variabel lingkungan, atau penyimpanan server yang perlu diatur atau dicadangkan.
 - Tanpa GitHub: jalankan `npm run paket`, lalu di **Source** pilih **Upload** dan unggah `untai-easypanel.zip`.
