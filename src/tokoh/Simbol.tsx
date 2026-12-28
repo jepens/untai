@@ -20,10 +20,12 @@ export const Buku = () => (
     <Muka x={32} y={27} />
   </svg>
 )
-export const Hati = () => (
+export const Kopi = () => (
   <svg viewBox="0 0 64 52" aria-hidden="true">
-    <path d="M32 50C10 36 4 26 4 16.500 4 8 10.500 2 18 2c6 0 11 3.500 14 9 3-5.500 8-9 14-9 7.500 0 14 6 14 14.500C60 26 54 36 32 50z" fill="#f0597f" /><path d="M11 15q1-6 7-6.500" stroke="#ffc2d3" strokeWidth="3.500" strokeLinecap="round" fill="none" />
-    <Muka x={32} y={21} />
+    <path d="M22 11q-4-4 0-8M32 11q-4-4 0-8" stroke="#a9c8e8" strokeWidth="3" strokeLinecap="round" fill="none" />
+    <path d="M44 22h5a7 7 0 0 1 0 15h-7" stroke="#e0476d" strokeWidth="5" fill="none" /><path d="M9 16h37v17q0 13-13 13H22Q9 46 9 33z" fill="#f0597f" />
+    <ellipse cx="27.500" cy="16" rx="18.500" ry="4.500" fill="#fff" /><ellipse cx="27.500" cy="16.500" rx="15" ry="3" fill="#8a5a3b" /><path d="M5 49h45" stroke="#f7b718" strokeWidth="4" strokeLinecap="round" />
+    <Muka x={27.5} y={30} />
   </svg>
 )
 export const Ponsel = () => (
