@@ -9,7 +9,7 @@ Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 11 surah, 4 per
 | `npm test` | Tes aturan permainan, jadwal murojaah, kalender, daftar anak, pindah HP, hadiah, laporan, dan data |
 | `npm run uji` | Uji di Chrome sungguhan, sekitar 1,5 menit (butuh Chrome dan internet) |
 | `npm run build` | Buat versi siap pasang di folder `dist` |
-| `npm run paket` | Buat `untai-easypanel.zip` untuk diunggah ke server |
+| `npm run paket` | Buat `untai-easypanel.zip`, kalau ingin memasang tanpa GitHub |
 | `npm run data -- 114` | Ambil dan cocokkan teks surah nomor 114 |
 | `npm run lembar` | Buat ulang `docs/lembar-periksa-ustadz.pdf` (butuh Chrome atau Edge) |
 | `npm run panduan` | Buat ulang gambar panduan memasang ikon di `docs/uji-keluarga` (butuh Chrome atau Edge) |
@@ -53,15 +53,16 @@ Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 11 surah, 4 per
 
 Pertama kali:
 
-1. Jalankan `npm run paket`. Hasilnya `untai-easypanel.zip`.
-2. Di Easypanel, buka proyek, pilih **New Service**, lalu **App**, dan beri nama `untai`.
-3. Di **Source**, pilih **Upload** dan unggah ZIP-nya.
-4. Di **Build**, pilih **Dockerfile** dengan path `Dockerfile`.
-5. Di **Domains**, tambahkan domainnya dengan port tujuan `80` dan nyalakan HTTPS (Let's Encrypt). Catatan DNS domain itu (jenis A) harus mengarah ke IP VPS.
-6. Tekan **Deploy**.
+1. Di Easypanel, buka proyek, pilih **New Service**, lalu **App**, dan beri nama `untai`.
+2. Di **Source**, pilih **GitHub**. Isi repositori `jepens/untai`, branch `main`, dan Build Path `/`. Selama repositorinya publik, tidak perlu token.
+3. Di **Build**, pilih **Dockerfile** dengan path `Dockerfile`.
+4. Di **Domains**, tambahkan domainnya dengan port tujuan `80` dan nyalakan HTTPS (Let's Encrypt). Catatan DNS domain itu (jenis A) harus mengarah ke IP VPS.
+5. Tekan **Deploy**.
 
-Memperbarui: jalankan `npm run paket`, unggah ZIP baru, lalu **Deploy**. HP yang sudah pernah membuka Untai memakai versi baru setelah aplikasinya ditutup lalu dibuka lagi. Kemajuan anak tidak berubah.
+Memperbarui: tekan **Deploy** lagi setelah kode barunya ada di GitHub. HP yang sudah pernah membuka Untai memakai versi baru setelah aplikasinya ditutup lalu dibuka lagi. Kemajuan anak tidak berubah.
 
+- **Biarkan Auto Deploy mati**, supaya versi baru tidak muncul di HP keluarga sebelum sempat dicoba.
 - **Jangan mengganti alamat setelah dibagikan.** Kemajuan anak tersimpan per alamat, jadi di alamat baru semuanya mulai dari kosong. Kemajuan lama hanya bisa dibawa lewat Pindah HP.
 - Alamatnya harus `https`. Tanpa itu, membuka tanpa internet, menyimpan suara, dan memasang ikon tidak tersedia. Itu sebabnya ketiganya tidak jalan lewat `npm run hp`.
 - Tidak ada database, variabel lingkungan, atau penyimpanan server yang perlu diatur atau dicadangkan.
+- Tanpa GitHub: jalankan `npm run paket`, lalu di **Source** pilih **Upload** dan unggah `untai-easypanel.zip`.
