@@ -1,4 +1,5 @@
-export type Kata = { teks: string; tanda?: string }
+/** tanda: waqaf atau rukuk sesudah kata. awal: nun kecil sebelum kata, dibaca hanya kalau disambung dari ayat sebelumnya. */
+export type Kata = { teks: string; tanda?: string; awal?: string }
 export type Ayat = { nomor: number; kata: Kata[]; arti: string }
 export type Surah = { nomor: number; nama: string; arab: string; artiNama: string; ayat: Ayat[] }
 
@@ -86,10 +87,17 @@ export function buatLengkapi(surah: Surah, ayat: Ayat, acak: () => number = Math
 
 export const teksAyat = (a: Ayat) => a.kata.map((k) => k.teks).join(' ')
 
+/** Salah satu ayat adalah ayat yang lain ditambah beberapa kata di depan atau di belakangnya. */
+export function kembar(a: string, b: string) {
+  const [x, y] = [a, b].map((t) => ` ${t.split(' ').map(kerangka).join(' ')} `)
+  return x.includes(y) || y.includes(x)
+}
+
 /**
  * Sambung ayat: pilih ayat sesudah ayat ke-`indeks`. `lain` dipakai kalau surahnya terlalu pendek untuk tiga pilihan.
  * Al-Kafirun ayat 3 dan 5 berbunyi sama, jadi ayat 4 dan 6 sama-sama benar sebagai sambungannya.
  * Pilihan yang juga benar seperti itu tidak boleh muncul sebagai pengecoh.
+ * Begitu pula ayat yang memuat jawabannya atau termuat di dalamnya, seperti At-Takasur 3 dan 4: bedanya hanya satu kata.
  */
 export function buatSambung(surah: Surah, indeks: number, lain: Ayat[] = [], acak: () => number = Math.random): Putaran {
   const inti = (a: Ayat) => intiKata(teksAyat(a))
@@ -103,7 +111,7 @@ export function buatSambung(surah: Surah, indeks: number, lain: Ayat[] = [], aca
     const hasil: string[] = []
     for (const a of kocok(ayat, acak)) {
       if (hasil.length >= jumlah) break
-      if (terlarang.has(inti(a))) continue
+      if (terlarang.has(inti(a)) || kembar(teksAyat(a), teksAyat(berikut))) continue
       terlarang.add(inti(a))
       hasil.push(teksAyat(a))
     }

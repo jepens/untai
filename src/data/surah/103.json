@@ -1,0 +1,70 @@
+{
+  "nomor": 103,
+  "nama": "Al-'Asr",
+  "arab": "العصر",
+  "artiNama": "Masa",
+  "ayat": [
+    {
+      "nomor": 1,
+      "kata": [
+        {
+          "teks": "وَالْعَصْرِۙ"
+        }
+      ],
+      "arti": "Demi masa,"
+    },
+    {
+      "nomor": 2,
+      "kata": [
+        {
+          "teks": "اِنَّ"
+        },
+        {
+          "teks": "الْاِنْسَانَ"
+        },
+        {
+          "teks": "لَفِيْ"
+        },
+        {
+          "teks": "خُسْرٍۙ"
+        }
+      ],
+      "arti": "sesungguhnya manusia benar-benar berada dalam kerugian,"
+    },
+    {
+      "nomor": 3,
+      "kata": [
+        {
+          "teks": "اِلَّا"
+        },
+        {
+          "teks": "الَّذِيْنَ"
+        },
+        {
+          "teks": "اٰمَنُوْا"
+        },
+        {
+          "teks": "وَعَمِلُوا"
+        },
+        {
+          "teks": "الصّٰلِحٰتِ"
+        },
+        {
+          "teks": "وَتَوَاصَوْا"
+        },
+        {
+          "teks": "بِالْحَقِّ",
+          "tanda": "ەۙ"
+        },
+        {
+          "teks": "وَتَوَاصَوْا"
+        },
+        {
+          "teks": "بِالصَّبْرِ",
+          "tanda": "ࣖ"
+        }
+      ],
+      "arti": "kecuali orang-orang yang beriman dan beramal saleh serta saling menasihati untuk kebenaran dan kesabaran."
+    }
+  ]
+}

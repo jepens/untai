@@ -2,10 +2,15 @@ import type { NamaHewan } from './Hewan'
 
 /**
  * Penghuni sarang tiap surah. Gajah dan unta diambil dari Al-Fil dan perjalanan Quraisy, ayam jago dari waktu subuh.
- * Selebihnya sekadar teman, bukan gambaran isi surahnya.
+ * Selebihnya sekadar teman, bukan gambaran isi surahnya. Karena itu dunia Al-Qari'ah tidak boleh berisi kupu-kupu atau gunung
+ * (ayat 4 dan 5), dan dunia Al-Humazah tidak boleh berisi api.
  */
 const TEMAN: Record<number, { siapa: NamaHewan; sebut: string }> = {
   1: { siapa: 'kucing', sebut: 'Kucing' },
+  101: { siapa: 'rusa', sebut: 'Rusa' },
+  102: { siapa: 'koala', sebut: 'Koala' },
+  103: { siapa: 'pinguin', sebut: 'Pinguin' },
+  104: { siapa: 'singa', sebut: 'Singa' },
   105: { siapa: 'gajah', sebut: 'Gajah' },
   106: { siapa: 'unta', sebut: 'Unta' },
   107: { siapa: 'panda', sebut: 'Panda' },

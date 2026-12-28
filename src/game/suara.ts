@@ -15,7 +15,7 @@ const alamatSuara = (surah: number, ayat: number) =>
 const alamatSurah = (nomor: number) => SURAH.find((s) => s.nomor === nomor)?.ayat.map((a) => alamatSuara(nomor, a.nomor)) ?? []
 const SEMUA = SURAH.flatMap((s) => alamatSurah(s.nomor))
 export const JUMLAH_SUARA = SEMUA.length
-export const UKURAN_SUARA = '8 MB'
+export const UKURAN_SUARA = '12 MB'
 
 // ---- Simpanan suara di perangkat ----
 

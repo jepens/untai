@@ -1,0 +1,141 @@
+{
+  "nomor": 102,
+  "nama": "At-Takasur",
+  "arab": "التكاثر",
+  "artiNama": "Bermegah-Megahan",
+  "ayat": [
+    {
+      "nomor": 1,
+      "kata": [
+        {
+          "teks": "اَلْهٰىكُمُ"
+        },
+        {
+          "teks": "التَّكَاثُرُۙ"
+        }
+      ],
+      "arti": "Berbangga-bangga dalam memperbanyak (dunia) telah melalaikanmu"
+    },
+    {
+      "nomor": 2,
+      "kata": [
+        {
+          "teks": "حَتّٰى"
+        },
+        {
+          "teks": "زُرْتُمُ"
+        },
+        {
+          "teks": "الْمَقَابِرَۗ"
+        }
+      ],
+      "arti": "sampai kamu masuk ke dalam kubur."
+    },
+    {
+      "nomor": 3,
+      "kata": [
+        {
+          "teks": "كَلَّا"
+        },
+        {
+          "teks": "سَوْفَ"
+        },
+        {
+          "teks": "تَعْلَمُوْنَۙ"
+        }
+      ],
+      "arti": "Sekali-kali tidak! Kelak kamu akan mengetahui (akibat perbuatanmu itu)."
+    },
+    {
+      "nomor": 4,
+      "kata": [
+        {
+          "teks": "ثُمَّ"
+        },
+        {
+          "teks": "كَلَّا"
+        },
+        {
+          "teks": "سَوْفَ"
+        },
+        {
+          "teks": "تَعْلَمُوْنَ"
+        }
+      ],
+      "arti": "Sekali-kali tidak (jangan melakukan itu)! Kelak kamu akan mengetahui (akibatnya)."
+    },
+    {
+      "nomor": 5,
+      "kata": [
+        {
+          "teks": "كَلَّا"
+        },
+        {
+          "teks": "لَوْ"
+        },
+        {
+          "teks": "تَعْلَمُوْنَ"
+        },
+        {
+          "teks": "عِلْمَ"
+        },
+        {
+          "teks": "الْيَقِيْنِۗ"
+        }
+      ],
+      "arti": "Sekali-kali tidak (jangan melakukan itu)! Sekiranya kamu mengetahui dengan pasti, (niscaya kamu tidak akan melakukannya)."
+    },
+    {
+      "nomor": 6,
+      "kata": [
+        {
+          "teks": "لَتَرَوُنَّ"
+        },
+        {
+          "teks": "الْجَحِيْمَۙ"
+        }
+      ],
+      "arti": "Pasti kamu benar-benar akan melihat (neraka) Jahim."
+    },
+    {
+      "nomor": 7,
+      "kata": [
+        {
+          "teks": "ثُمَّ"
+        },
+        {
+          "teks": "لَتَرَوُنَّهَا"
+        },
+        {
+          "teks": "عَيْنَ"
+        },
+        {
+          "teks": "الْيَقِيْنِۙ"
+        }
+      ],
+      "arti": "Kemudian, kamu pasti benar-benar akan melihatnya dengan ainulyakin."
+    },
+    {
+      "nomor": 8,
+      "kata": [
+        {
+          "teks": "ثُمَّ"
+        },
+        {
+          "teks": "لَتُسْـَٔلُنَّ"
+        },
+        {
+          "teks": "يَوْمَىِٕذٍ"
+        },
+        {
+          "teks": "عَنِ"
+        },
+        {
+          "teks": "النَّعِيْمِ",
+          "tanda": "ࣖ"
+        }
+      ],
+      "arti": "Kemudian, kamu pasti benar-benar akan ditanya pada hari itu tentang kenikmatan (yang megah di dunia itu)."
+    }
+  ]
+}

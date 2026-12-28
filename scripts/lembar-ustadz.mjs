@@ -6,17 +6,17 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const URUTAN = [1, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105]
+const URUTAN = [1, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104, 103, 102, 101]
 const SURAH = URUTAN.map((n) => JSON.parse(readFileSync(`src/data/surah/${n}.json`, 'utf8')))
 const BASMALAH = SURAH[0].ayat[0].kata.map((k) => k.teks).join(' ')
-const TEMAN = { 1: 'Kucing, taman rumah', 114: 'Kelinci, kebun wortel', 113: 'Ayam jago, peternakan saat subuh', 112: 'Domba, padang bukit', 111: 'Kura-kura, pantai', 110: 'Jerapah, savana', 109: 'Burung hantu, hutan malam', 108: 'Bebek, kolam teratai', 107: 'Panda, hutan bambu', 106: 'Unta, gurun', 105: 'Gajah, rimba' }
+const TEMAN = { 1: 'Kucing, taman rumah', 114: 'Kelinci, kebun wortel', 113: 'Ayam jago, peternakan saat subuh', 112: 'Domba, padang bukit', 111: 'Kura-kura, pantai', 110: 'Jerapah, savana', 109: 'Burung hantu, hutan malam', 108: 'Bebek, kolam teratai', 107: 'Panda, hutan bambu', 106: 'Unta, gurun', 105: 'Gajah, rimba', 104: 'Singa, kebun bunga matahari', 103: 'Pinguin, tanah bersalju', 102: 'Koala, kebun lavender', 101: 'Rusa, hutan musim gugur' }
 
 const huruf = (paket, berkas) => `url(data:font/woff2;base64,${readFileSync(`node_modules/@fontsource/${paket}/files/${berkas}.woff2`).toString('base64')}) format('woff2')`
 const kotak = (teks) => `<span class="pilih"><i></i>${teks}</span>`
 const arab = (n) => n.toLocaleString('ar-EG')
 
 // ---- A: teks dan pemotongan kata ----
-const kata = (k) => `<b>${k.teks}</b>${k.tanda ? `<em>${k.tanda}</em>` : ''}`
+const kata = (k) => `${k.awal ? `<em>${k.awal}</em>` : ''}<b>${k.teks}</b>${k.tanda ? `<em>${k.tanda}</em>` : ''}`
 const bagianSurah = SURAH.map(
   (s, i) => `
   <section class="surah">
@@ -39,6 +39,9 @@ const waqaf = berdiri.filter((k) => !adaRukuk(k.tanda))
 const rukuk = berdiri.filter((k) => adaRukuk(k.tanda))
 if (!waqaf.length || !rukuk.length) throw new Error('Tanda waqaf atau rukuk yang berdiri sendiri tidak ditemukan di data')
 
+const NUN = SURAH.find((s) => s.nomor === 104).ayat[1].kata[0]
+if (!NUN.awal) throw new Error('Nun kecil di awal Al-Humazah 2 tidak ditemukan di data')
+
 const tanya = (huruf, isi) =>
   isi
     .map(
@@ -52,12 +55,13 @@ const B = tanya('B', [
   ['Tanda rukuk di akhir surah', `Sama seperti B1. Ada di ${rukuk.length} tempat, misalnya:`, `<p>${contoh(rukuk.slice(0, 3))}</p>`],
   ['Tanda waqaf yang menempel di kata', 'Tanda yang menempel tetap ikut di kepingan kata saat permainan, walaupun katanya sedang terpisah dari ayatnya.', `<p>${contoh([{ teks: SURAH[1].ayat[0].kata.at(-1).teks, tanda: '', di: 'An-Nas 1' }])}</p>`],
   ['Basmalah', 'Di Al-Fatihah basmalah dihitung sebagai ayat 1 dan ikut dilatih. Di surah lain basmalah hanya ditampilkan di atas teks lengkap, tidak ikut dilatih.'],
+  ['Nun kecil di awal Al-Humazah 2', 'Di layar Setor, nun kecil ini tampil seperti di mushaf. Di permainan tidak tampil, karena hanya dibaca kalau disambung dari ayat 1.', `<p>${contoh([{ teks: `${NUN.awal}${NUN.teks}`, tanda: '', di: 'Al-Humazah 2' }])}</p>`],
 ])
 const C = tanya('C', [
   ['Urutan surah', `${SURAH.map((s) => s.nama).join(', ')}. Anak boleh memilih surah mana pun lebih dulu.`],
   ['Lima latihan', 'Menirukan bacaan, melengkapi kata yang hilang, menyusun kata dengan melihat ayatnya, menyusun dari hafalan, lalu menyambung ayat. Setelah itu anak setor bacaan ke orang tua.'],
   ['Ayat yang belum lengkap di layar', 'Selama permainan, ayat tampil sebagian karena katanya sedang disusun. Kata yang salah tidak pernah masuk ke susunan, jadi ayat tidak pernah tampil dengan urutan keliru.'],
-  ['Kata pengecoh', 'Pilihan jawaban yang salah diambil dari ayat lain. Kata yang hampir kembar, misalnya hanya berbeda harakat akhir, tidak dipakai sebagai pengecoh.'],
+  ['Kata pengecoh', 'Pilihan jawaban yang salah diambil dari ayat lain. Kata yang hampir kembar, misalnya hanya berbeda harakat akhir, tidak dipakai sebagai pengecoh. Begitu pula ayat yang hanya berbeda satu kata dengan jawabannya, seperti At-Takasur 3 dan 4.'],
   ['Jarak murojaah', 'Setelah lancar, surah diulang 1, 3, 7, 14, lalu 30 hari kemudian. Kalau belum lancar, diulang besok.'],
   ['Penilaian oleh orang tua', 'Orang tua yang menyimak dan menekan "Lancar" atau "Perlu diulang". Aplikasi tidak menilai bacaan dan tidak merekam suara anak.'],
   ['Bacaan contoh', 'Sementara memakai Mahmoud Khalil Al-Husary, versi pengajaran (Muallim). Kalau Ustadz punya saran qari lain, tuliskan di sini.'],
@@ -97,7 +101,7 @@ em{font-style:normal;color:#c01f47}.kata em{font-size:15pt}
 .tanya{padding:2.5mm 0 3mm;border-bottom:1px solid #bbb;break-inside:avoid}h4{font-size:11pt}
 .jawab{display:flex;align-items:end;margin-top:3mm}.garis{flex:1;height:5mm;border-bottom:1px solid #111}
 .contoh{display:inline-flex;align-items:center;gap:2mm;margin-right:9mm;font-size:9pt}
-.teman{display:grid;grid:repeat(6,auto)/auto-flow 1fr;list-style:none;padding:0;margin-top:1.5mm;font-size:9.5pt}
+.teman{display:grid;grid:repeat(8,auto)/auto-flow 1fr;list-style:none;padding:0;margin-top:1.5mm;font-size:9.5pt}
 .akhir{break-inside:avoid}.akhir p{margin:2.5mm 0}
 </style><body>
 <h1>Lembar periksa Untai</h1>

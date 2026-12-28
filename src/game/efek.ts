@@ -110,6 +110,10 @@ const BUNYI: Record<Bunyi, (r: Ruang) => void> = {
   panda: (r) => { for (const m of [0, 0.13, 0.34, 0.47]) kunyah(r, m, 2900, 0.8); nada(r, { mulai: 0.64, lama: 0.3, jenis: 'triangle', tinggi: [[0, 150], [0.1, 175], [0.3, 140]], keras: 0.6, masuk: 0.06 }) },
   unta: (r) => nada(r, { lama: 0.85, jenis: 'sawtooth', tinggi: [[0, 125], [0.3, 175], [0.85, 105]], keras: 0.95, masuk: 0.1, saring: mulut([[0, 380], [0.35, 620], [0.85, 360]], [[0, 1000], [0.35, 1250], [0.85, 900]]), getar: { laju: 21, dalam: 0.32 } }),
   gajah: (r) => nada(r, { lama: 0.8, jenis: 'sawtooth', tinggi: [[0, 310], [0.16, 640], [0.5, 580], [0.8, 430]], keras: 0.85, masuk: 0.04, saring: mulut([[0, 800], [0.2, 1250], [0.8, 850]], [[0, 1900], [0.2, 2700], [0.8, 1800]]), getar: { laju: 27, dalam: 0.22 } }),
+  singa: (r) => nada(r, { lama: 0.7, jenis: 'sawtooth', tinggi: [[0, 190], [0.18, 285], [0.7, 150]], keras: 0.95, masuk: 0.08, saring: mulut([[0, 480], [0.22, 980], [0.7, 460]], [[0, 1300], [0.22, 1900], [0.7, 1100]]), getar: { laju: 27, dalam: 0.45 } }),
+  pinguin: (r) => { for (const [m, f] of [[0, 360], [0.17, 390], [0.34, 430]]) nada(r, { mulai: m, lama: 0.13, jenis: 'sawtooth', tinggi: [[0, f], [0.05, f * 1.2], [0.13, f * 0.95]], keras: 0.85, masuk: 0.015, saring: [{ f: [[0, 1500]], q: 5 }, { f: [[0, 2600]], q: 5 }] }) },
+  koala: (r) => { for (const m of [0, 0.16, 0.32]) kunyah(r, m, 2000, 0.75); nada(r, { mulai: 0.5, lama: 0.36, jenis: 'triangle', tinggi: [[0, 215], [0.12, 260], [0.36, 175]], keras: 0.55, masuk: 0.07 }) },
+  rusa: (r) => { kayu(r, 0, 620, 0.42); kayu(r, 0.12, 560, 0.42); nada(r, { mulai: 0.32, lama: 0.4, jenis: 'triangle', tinggi: [[0, 540], [0.12, 720], [0.4, 500]], keras: 0.5, masuk: 0.05, getar: { laju: 11, dalam: 0.25 } }) },
 }
 export const SEMUA_BUNYI = Object.keys(BUNYI) as Bunyi[]
 

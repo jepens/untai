@@ -1,0 +1,186 @@
+{
+  "nomor": 101,
+  "nama": "Al-Qari'ah",
+  "arab": "القارعة",
+  "artiNama": "Hari Kiamat",
+  "ayat": [
+    {
+      "nomor": 1,
+      "kata": [
+        {
+          "teks": "اَلْقَارِعَةُۙ"
+        }
+      ],
+      "arti": "Al-Qāri‘ah (hari Kiamat yang menggetarkan)."
+    },
+    {
+      "nomor": 2,
+      "kata": [
+        {
+          "teks": "مَا"
+        },
+        {
+          "teks": "الْقَارِعَةُ",
+          "tanda": "ۚ"
+        }
+      ],
+      "arti": "Apakah al-Qāri‘ah itu?"
+    },
+    {
+      "nomor": 3,
+      "kata": [
+        {
+          "teks": "وَمَآ"
+        },
+        {
+          "teks": "اَدْرٰىكَ"
+        },
+        {
+          "teks": "مَا"
+        },
+        {
+          "teks": "الْقَارِعَةُ",
+          "tanda": "ۗ"
+        }
+      ],
+      "arti": "Tahukah kamu apakah al-Qāri‘ah itu?"
+    },
+    {
+      "nomor": 4,
+      "kata": [
+        {
+          "teks": "يَوْمَ"
+        },
+        {
+          "teks": "يَكُوْنُ"
+        },
+        {
+          "teks": "النَّاسُ"
+        },
+        {
+          "teks": "كَالْفَرَاشِ"
+        },
+        {
+          "teks": "الْمَبْثُوْثِۙ"
+        }
+      ],
+      "arti": "Pada hari itu manusia seperti laron yang beterbangan"
+    },
+    {
+      "nomor": 5,
+      "kata": [
+        {
+          "teks": "وَتَكُوْنُ"
+        },
+        {
+          "teks": "الْجِبَالُ"
+        },
+        {
+          "teks": "كَالْعِهْنِ"
+        },
+        {
+          "teks": "الْمَنْفُوْشِۗ"
+        }
+      ],
+      "arti": "dan gunung-gunung seperti bulu yang berhamburan."
+    },
+    {
+      "nomor": 6,
+      "kata": [
+        {
+          "teks": "فَاَمَّا"
+        },
+        {
+          "teks": "مَنْ"
+        },
+        {
+          "teks": "ثَقُلَتْ"
+        },
+        {
+          "teks": "مَوَازِيْنُهٗۙ"
+        }
+      ],
+      "arti": "Siapa yang berat timbangan (kebaikan)-nya,"
+    },
+    {
+      "nomor": 7,
+      "kata": [
+        {
+          "teks": "فَهُوَ"
+        },
+        {
+          "teks": "فِيْ"
+        },
+        {
+          "teks": "عِيْشَةٍ"
+        },
+        {
+          "teks": "رَّاضِيَةٍۗ"
+        }
+      ],
+      "arti": "dia berada dalam kehidupan yang menyenangkan."
+    },
+    {
+      "nomor": 8,
+      "kata": [
+        {
+          "teks": "وَاَمَّا"
+        },
+        {
+          "teks": "مَنْ"
+        },
+        {
+          "teks": "خَفَّتْ"
+        },
+        {
+          "teks": "مَوَازِيْنُهٗۙ"
+        }
+      ],
+      "arti": "Adapun orang yang ringan timbangan (kebaikan)-nya,"
+    },
+    {
+      "nomor": 9,
+      "kata": [
+        {
+          "teks": "فَاُمُّهٗ"
+        },
+        {
+          "teks": "هَاوِيَةٌ",
+          "tanda": "ۗ"
+        }
+      ],
+      "arti": "tempat kembalinya adalah (neraka) Hawiyah."
+    },
+    {
+      "nomor": 10,
+      "kata": [
+        {
+          "teks": "وَمَآ"
+        },
+        {
+          "teks": "اَدْرٰىكَ"
+        },
+        {
+          "teks": "مَا"
+        },
+        {
+          "teks": "هِيَهْۗ"
+        }
+      ],
+      "arti": "Tahukah kamu apakah (neraka Hawiyah) itu?"
+    },
+    {
+      "nomor": 11,
+      "kata": [
+        {
+          "teks": "نَارٌ"
+        },
+        {
+          "teks": "حَامِيَةٌ",
+          "tanda": "ࣖ"
+        }
+      ],
+      "arti": "(Ia adalah) api yang sangat panas."
+    }
+  ]
+}

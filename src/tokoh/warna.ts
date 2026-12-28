@@ -28,6 +28,10 @@ export const DUNIA: Record<NamaHewan, Warna> = {
   panda: { langit: ['#cdf0ba', '#f8fbdc'], muda: '#ddf0c0', sedang: '#97c85a', tanah: '#34661f', tua: '#244a14', tepi: 'rumput' },
   unta: { langit: ['#ffcfa6', '#fff1cf'], muda: '#fbdcb9', sedang: '#dd9650', tanah: '#8d3f1a', tua: '#682c10', tepi: 'bukit' },
   gajah: { langit: ['#b6ecdc', '#f2fbe0'], muda: '#c3ecdf', sedang: '#4fb598', tanah: '#0f5c4d', tua: '#084338', tepi: 'rumput' },
+  singa: { langit: ['#ffe08a', '#fff8d6'], muda: '#fff0b3', sedang: '#dfb42c', tanah: '#665a0c', tua: '#4a4106', tepi: 'bukit' },
+  pinguin: { langit: ['#cbe4fb', '#f4fbff'], muda: '#dbeaf6', sedang: '#8db1cd', tanah: '#3a5673', tua: '#283e55', tepi: 'ombak' },
+  koala: { langit: ['#f3c9ea', '#fff0e2'], muda: '#f3d6ef', sedang: '#c583bf', tanah: '#74366f', tua: '#562452', tepi: 'bukit' },
+  rusa: { langit: ['#ffdcb0', '#fdf3dc'], muda: '#f0dcc6', sedang: '#b98a62', tanah: '#5e4030', tua: '#452d20', tepi: 'rumput' },
 }
 
 /** Seberapa terang motif di panel. Dipakai juga oleh tes keterbacaan. */

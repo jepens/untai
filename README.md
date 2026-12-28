@@ -1,13 +1,13 @@
 # Untai
 
-Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 11 surah, 4 permainan, tokoh hewan dan manusia, jadwal murojaah, taman hadiah, laporan pekanan untuk orang tua, sampai enam anak dalam satu HP, dan kemajuan yang bisa dipindah ke HP lain. Dibuka lewat browser di HP, tablet, atau laptop, tanpa memasang apa pun.
+Aplikasi web untuk menghafal surah pendek, untuk anak 5-9 tahun: 15 surah, 4 permainan, tokoh hewan dan manusia, jadwal murojaah, taman hadiah, laporan pekanan untuk orang tua, sampai enam anak dalam satu HP, dan kemajuan yang bisa dipindah ke HP lain. Dibuka lewat browser di HP, tablet, atau laptop, tanpa memasang apa pun.
 
 | Perintah | Kegunaan |
 |---|---|
 | `npm run dev` | Buka di komputer ini |
 | `npm run hp` | Buka juga dari HP di Wi-Fi yang sama (pakai alamat "Network") |
 | `npm test` | Tes aturan permainan, jadwal murojaah, kalender, daftar anak, pindah HP, hadiah, laporan, dan data |
-| `npm run uji` | Uji di Chrome sungguhan, sekitar 1,5 menit (butuh Chrome dan internet) |
+| `npm run uji` | Uji di Chrome sungguhan, sekitar 2 menit (butuh Chrome dan internet) |
 | `npm run build` | Buat versi siap pasang di folder `dist` |
 | `npm run paket` | Buat `untai-easypanel.zip`, kalau ingin memasang tanpa GitHub |
 | `npm run data -- 114` | Ambil dan cocokkan teks surah nomor 114 |

@@ -94,6 +94,8 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .l-surya { width: 74px; right: 14px; top: 8px; }
 .l-a { width: 34px; left: 7%; top: 74px; } .l-b { width: 34px; right: 11%; top: 150px; animation-delay: -3s; }
 :is(.selesai, .setoran-hasil) > .dunia { position: fixed; inset: 0; }
+/* Daftar ayat bisa lebih panjang dari layar. Pemandangannya diam di atas panel, sedikit masuk ke bawahnya, supaya selalu terlihat. */
+.layar-surah > .dunia { position: sticky; top: 0; align-self: start; height: calc(100dvh - var(--panel, 218px)); margin-bottom: -60px; }
 .motif { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 :is(.keranjang, .berdunia .kendali) { isolation: isolate; }
 /* Tepi panel mengikuti dunianya: rumput, ombak, atau bukit pasir */
@@ -254,8 +256,10 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .main[data-padat='1'] { --tinggi: 62px; --lebar: 64px; --sisi: 13px; --huruf: 1.75rem; --jarak: 38px; --burung: 46px; --kartu: 1.5rem; --teman: 78px; }
 .main[data-padat='2'] { --tinggi: 52px; --lebar: 54px; --sisi: 10px; --huruf: 1.4375rem; --jarak: 30px; --burung: 38px; --kartu: 1.3125rem; --teman: 60px; }
 .main[data-padat='3'] { --tinggi: 44px; --lebar: 48px; --sisi: 8px; --huruf: 1.25rem; --jarak: 24px; --burung: 32px; --kartu: 1.125rem; --teman: 46px; }
-.bintang-ayat { display: flex; gap: 3px; margin-top: 1px; }
-.bintang-ayat svg { width: 19px; fill: var(--kapas); stroke: var(--sedang); stroke-width: 2.4; stroke-linejoin: round; }
+.bintang-ayat { display: flex; align-items: center; gap: 3px; margin-top: 1px; }
+/* Surah yang panjang: bintangnya mengecil supaya tidak menyentuh matahari */
+.main .bintang-ayat { max-width: calc(100vw - 166px); }
+.bintang-ayat svg { flex: 0 1 auto; min-width: 0; width: 19px; fill: var(--kapas); stroke: var(--sedang); stroke-width: 2.4; stroke-linejoin: round; }
 .bintang-ayat .sudah { fill: var(--kunyit); stroke: #c98306; animation: nyala 0.5s ease-out; }
 .main .atas p { line-height: 1.2; }
 .atas { display: flex; align-items: center; gap: 8px; padding: calc(10px + env(safe-area-inset-top)) 14px 0; }
@@ -439,6 +443,7 @@ progress::-moz-progress-bar { background: var(--daun); }
 @media (min-width: 700px) and (min-height: 700px) {
   body { font-size: 1.375rem; }
   .judul, .tirai { max-width: 720px; }
+  .layar-surah { --panel: 254px; }
   .judul .judul-arab { font-size: 3rem; }
   .judul { padding-top: calc(20px + env(safe-area-inset-top)); }
   .judul .sarang { width: 150px; }
@@ -503,6 +508,8 @@ progress::-moz-progress-bar { background: var(--daun); }
   .main { grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr); }
   .main > .keranjang { grid-area: 1 / 2 / 3 / 3; padding-block: calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-bottom)); }
   .layar-surah { grid-template: auto 1fr / minmax(0, 1fr) 320px; }
+  .layar-surah.layar-surah { --panel: 0px; }
+  .main .bintang-ayat { max-width: calc(50vw - 166px); }
   .layar-surah > .kendali.kendali { grid-area: 1 / 2 / 3 / 3; position: sticky; top: 0; height: 100dvh; align-content: center; padding-inline: 14px; }
   .judul .judul-arab { font-size: 1.75rem; }
   .judul h1 { font-size: 1.375rem; }
@@ -544,6 +551,7 @@ progress::-moz-progress-bar { background: var(--daun); }
 }
 /* Layar pendek: kendali dirapatkan supaya daftar ayat tetap kelihatan */
 @media (max-height: 660px) {
+  .layar-surah { --panel: 194px; }
   .tombol { min-height: 48px; padding-block: 6px; }
   .main .atas { padding-top: env(safe-area-inset-top); }
   /* Ayat terpanjang: kedua tombol tetap sebaris di HP terkecil */

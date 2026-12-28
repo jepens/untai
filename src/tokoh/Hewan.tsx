@@ -150,6 +150,59 @@ const GAMBAR = {
       <Pipi y={60} jarak={25} />
     </>
   ),
+  singa: (r) => (
+    <>
+      <g fill="#b9561a">{Array.from({ length: 13 }, (_, i) => <circle key={i} cx={50 + 37 * Math.sin((i * 2 * Math.PI) / 13)} cy={54 - 37 * Math.cos((i * 2 * Math.PI) / 13)} r="13" />)}</g>
+      <circle cx="50" cy="54" r="38" fill="#d2701f" />
+      <circle cx="26" cy="29" r="10.500" fill="#f9c65a" /><circle cx="74" cy="29" r="10.500" fill="#f9c65a" /><circle cx="26" cy="29" r="5" fill="#f3a08a" /><circle cx="74" cy="29" r="5" fill="#f3a08a" />
+      <ellipse cx="50" cy="56" rx="30" ry="29" fill="#f9c65a" />
+      <path d="M50 24q-9-9-2-17 1 7 6 9 1-5 6-6-1 8-10 14z" fill="#d2701f" />
+      <ellipse cx="50" cy="71" rx="16" ry="12" fill="#fff1dc" />
+      <path d="M43 61q7-3 14 0-2 6-7 7-5-1-7-7z" fill="#8a3d1c" />
+      <Mata raut={r} y={52} jarak={15} />
+      <Pipi y={65} jarak={22} />
+      <Mulut raut={r} y={71} />
+    </>
+  ),
+  pinguin: (r) => (
+    <>
+      <path d="M48 22c-7-6-6-15 1-19 0 5 2 7 5 8 0-4 2-6 6-7 1 8-2 14-7 18z" fill="#2c4166" />
+      <ellipse cx="50" cy="58" rx="38" ry="40" fill="#2c4166" />
+      <g fill="#fff"><circle cx="35" cy="53" r="17" /><circle cx="65" cy="53" r="17" /><ellipse cx="50" cy="69" rx="29" ry="22" /></g>
+      {r === 'senang' && <path d="M40 64q10 19 20 0z" fill="#c4571a" />}
+      <path d="M38 62q12-11 24 0-12 9-24 0z" fill="#f7a21b" />
+      <Mata raut={r} y={51} jarak={15} />
+      <Pipi y={65} jarak={23} />
+      <path d="M11 82q39 17 78 0l3 12q-42 17-84 0z" fill="#d6304f" /><path d="M24 87l-3 11M37 90l-2 11M50 91v11M63 90l2 11M76 87l3 11" stroke="#f08aa0" strokeWidth="3" strokeLinecap="round" />
+    </>
+  ),
+  koala: (r) => (
+    <>
+      <circle cx="14" cy="36" r="20" fill="#a7a3b8" /><circle cx="86" cy="36" r="20" fill="#a7a3b8" />
+      <circle cx="16" cy="38" r="12" fill="#f8d3de" /><circle cx="84" cy="38" r="12" fill="#f8d3de" />
+      <ellipse cx="50" cy="57" rx="35" ry="34" fill="#bcb8cb" />
+      <path d="M40 25q3-8 6-1 4-10 7 0 4-6 7 2-10 6-20-1z" fill="#d8d5e2" />
+      <ellipse cx="50" cy="80" rx="19" ry="11" fill="#e3e0ea" />
+      <ellipse cx="50" cy="60" rx="8.500" ry="12" fill="#343a57" /><ellipse cx="47" cy="54" rx="2.200" ry="3.500" fill="#fff" opacity="0.550" />
+      <Mata raut={r} y={50} jarak={20} />
+      <Pipi y={65} jarak={25} />
+      <Mulut raut={r} y={75} l={5} />
+    </>
+  ),
+  rusa: (r) => (
+    <>
+      <path d="M38 24C30 16 31 4 25-7M32 10 19 5M62 24c8-8 7-20 13-31M68 10l13-5" stroke="#8a5a30" strokeWidth="5.500" strokeLinecap="round" fill="none" />
+      <path d="M26 40C14 26 1 29 2 36c2 9 14 14 25 12zM74 40c12-14 25-11 24-4-2 9-14 14-25 12z" fill="#c07c45" /><path d="M22 41C15 34 9 33 8 36c1 5 8 8 15 8zM78 41c7-7 13-8 14-5-1 5-8 8-15 8z" fill="#f6c3b4" />
+      <path d="M22 46a28 27 0 0 1 56 0q0 14-6 26-8 16-22 16T28 72q-6-12-6-26z" fill="#d9955c" />
+      <path d="M50 20q-9 9 0 24 9-15 0-24z" fill="#c07c45" />
+      <g fill="#fff3df"><circle cx="35" cy="31" r="3" /><circle cx="65" cy="31" r="3" /><circle cx="29" cy="39" r="2.300" /><circle cx="71" cy="39" r="2.300" /></g>
+      <ellipse cx="50" cy="71" rx="20" ry="18" fill="#fbe6cc" />
+      <ellipse cx="50" cy="62" rx="7.500" ry="5.500" fill="#4a2a1c" /><ellipse cx="47.500" cy="60" rx="2.200" ry="1.400" fill="#fff" opacity="0.600" />
+      <Mata raut={r} y={48} jarak={17} r={6} />
+      <Pipi y={60} jarak={22} />
+      <Mulut raut={r} y={72} l={5} />
+    </>
+  ),
 } satisfies Record<string, (raut: Raut) => ReactNode>
 export type NamaHewan = keyof typeof GAMBAR
 
@@ -157,6 +210,7 @@ export type NamaHewan = keyof typeof GAMBAR
 const KAKI: Record<NamaHewan, string> = {
   kucing: '#fff1dc', kelinci: '#f7f2fc', ayam: '#f7b718', domba: '#d99e78', kurakura: '#a6d886', jerapah: '#7c4420',
   hantu: '#f7b718', bebek: '#f28a2a', panda: '#343a57', unta: '#8f5a28', gajah: '#a4bce4',
+  singa: '#f9c65a', pinguin: '#f7a21b', koala: '#a7a3b8', rusa: '#7a4a28',
 }
 
 export const KepalaHewan = ({ siapa, raut }: { siapa: NamaHewan; raut: Raut }) => GAMBAR[siapa](raut)

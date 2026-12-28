@@ -3,9 +3,9 @@ import { BASMALAH } from '../data/daftar'
 import type { Kata, Surah } from '../game/susun'
 
 /** Tanda waqaf dan rukuk yang berdiri sendiri dibuat kecil dan berwarna lain, supaya tidak terbaca sebagai huruf. */
-const TulisKata = ({ teks, tanda }: Kata) => (
+const TulisKata = ({ awal, teks, tanda }: Kata) => (
   <>
-    {teks}
+    {awal}{teks}
     {tanda && <span className="tanda"> {tanda}</span>}
   </>
 )

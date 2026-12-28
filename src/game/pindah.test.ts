@@ -45,8 +45,8 @@ describe('kode', () => {
     const penuh = catatanAcak(() => 0.3)
     const kode = buatKode(SEMUA_BULU.map((b, i) => anak(`Nama anak ke-${i}`, penuh, b)))
     expect(kode).toMatch(/^UNTAI2-[0-9A-Z]+-SELESAI$/)
-    expect(kode.length).toBeLessThan(2500)
-    expect(buatKode([anak('Aisyah', penuh)]).length).toBeLessThan(460)
+    expect(kode.length).toBeLessThan(3000)
+    expect(buatKode([anak('Aisyah', penuh)]).length).toBeLessThan(560)
   })
 
   it('terbaca dari pesan utuh, dari terusan, dengan baris terpotong, dan dengan huruf kecil', () => {

@@ -21,13 +21,17 @@ const kerangka = (t) =>
     .replace(/[\u0640\u06DD\u06DE\u06E5\u06E6\u06E9\u0671\u0622\u0623\u0625\u0627\u0621]/g, '')
     .replace(/[\u0649\u06CC]/g, '\u064A')
 
+const NUN_KECIL = '\u06E8'
+
 export function pecahKata(teks) {
   const kata = []
   for (const potong of teks.trim().split(/\s+/)) {
     // Tanda waqaf di depan kata (Al-Lahab 4) adalah milik kata sebelumnya, hanya spasinya yang salah tempat.
     const [, tanda, isi] = /^([\u06D6-\u06DC]*)(.*)$/su.exec(potong)
     if (tanda && kata.length) kata.at(-1).tanda = (kata.at(-1).tanda ?? '') + tanda
-    if (adaHuruf(isi)) kata.push({ teks: isi })
+    // Nun kecil di awal ayat (Al-Humazah 2) hanya dibaca kalau disambung dari ayat sebelumnya, jadi dipisah dari katanya.
+    if (isi.startsWith(NUN_KECIL)) kata.push({ awal: NUN_KECIL, teks: isi.slice(1) })
+    else if (adaHuruf(isi)) kata.push({ teks: isi })
     else if (isi && kata.length) kata.at(-1).tanda = (kata.at(-1).tanda ?? '') + isi
   }
   return kata

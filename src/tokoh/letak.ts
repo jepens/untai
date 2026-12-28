@@ -13,6 +13,7 @@ export const LETAK: Record<NamaHiasan, [x: number, bawah: number, lebar: number]
 export const RUMAH: Record<NamaHewan, [x: number, bawah: number, lebar: number]> = {
   unta: [1140, 470, 84], gajah: [440, 440, 92], jerapah: [845, 440, 82], bebek: [556, 520, 66], kelinci: [172, 508, 74], domba: [440, 522, 76],
   ayam: [928, 512, 72], panda: [1110, 556, 82], kucing: [372, 594, 76], kurakura: [764, 596, 74], hantu: [556, 436, 62],
+  singa: [172, 444, 66], pinguin: [650, 594, 70], koala: [1166, 596, 62], rusa: [926, 434, 70],
 }
 
 /** Tempat hiasan dari kiri, 0 sampai 1. Dipakai untuk menggeser layar ke hiasan yang baru dipasang. */

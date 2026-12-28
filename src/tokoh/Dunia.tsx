@@ -14,6 +14,9 @@ const Cemara = ({ w, ...l }: Letak & { w: string }) => <g transform={di(l)}><pat
 const Bunga = ({ w, ...l }: Letak & { w: string }) => (
   <g transform={di(l)}><path d="M0 0v14" stroke="#2f9e68" strokeWidth="2.500" strokeLinecap="round" />{[0, 72, 144, 216, 288].map((r) => <circle key={r} cy="-5" r="4" fill={w} transform={`rotate(${r})`} />)}<circle r="3" fill="#fff3c2" /></g>
 )
+const BungaMatahari = (l: Letak) => (
+  <g transform={di(l)}><path d="M0 8V-22" stroke="#5f8a2e" strokeWidth="4" strokeLinecap="round" /><path d="M0-4q-14 0-16-11 13-1 16 11zM0 0Q12-1 15-11 3-11 0 0z" fill="#79a53c" /><g transform="translate(0 -34)">{[0, 45, 90, 135].map((r) => <ellipse key={r} rx="5" ry="16" fill="#ffc52e" transform={`rotate(${r})`} />)}<circle r="8" fill="#8a4f1d" /><circle r="4" fill="#a9672b" /></g></g>
+)
 const Palem = (l: Letak) => (
   <g transform={di(l)}><path d="M-4 0q-6-34 6-66l6 2Q-2-30 5 0z" fill="#b07c46" /><path d="M5-66q-26-16-38 6 18-10 38-6zM5-66q-14-26-36-18 22 2 36 18zM5-66q26-16 38 6-18-10-38-6zM5-66q12-26 34-18-22 2-34 18zM5-66q2 14-8 24-2-14 8-24zM5-66q12 6 14 22-12-6-14-22z" fill="#3fa36b" /><circle cx="2" cy="-62" r="4" fill="#8a5429" /><circle cx="9" cy="-62" r="4" fill="#8a5429" /></g>
 )
@@ -141,6 +144,49 @@ const PEMANDANGAN: Record<NamaHewan, ReactNode> = {
       <Bunga x={76} y={152} w="#f26d8d" s={1.300} /><Bunga x={164} y={154} w="#ffc93c" s={1.200} /><Bunga x={290} y={154} w="#f26d8d" s={1.100} /><Bunga x={384} y={154} w="#fff" s={1.200} />
     </>
   ),
+  singa: (
+    <>
+      <path d="M0 92Q100 52 200 90T400 92v78H0z" fill="#fdeeb0" /><path d="M0 118q100-26 200 0t200 0v52H0z" fill="#f1da78" />
+      {[14, 44, 76, 104, 134, 164, 350, 380].map((x, i) => <BungaMatahari key={x} x={x} y={126 + (i % 2) * 4} s={0.550} />)}
+      <g transform="translate(268 134)"><path d="M-34 0v-34M34 0v-34M-14 0v-14M14 0v-14" stroke="#8a5f35" strokeWidth="5" strokeLinecap="round" /><path d="M-40-18h80v7h-80z" fill="#b98046" /><path d="M-28-18v-20h56v20z" fill="#fff3dc" /><path d="M-48-36Q-20-46-8-70h16q12 24 40 34z" fill="#cf9440" /><path d="M-26-42l8-12M-6-40l2-18M14-40l-3-18M30-42l-10-12" stroke="#a87128" strokeWidth="3" strokeLinecap="round" /></g>
+      <path d="M0 146q100-16 200 0t200 0v24H0z" fill="#9dbb52" />
+      {[[26, 158, 1], [66, 162, 0.850], [112, 158, 1.100], [156, 162, 0.900], [202, 159, 1], [330, 160, 1.100], [372, 163, 0.900]].map(([x, y, s]) => <BungaMatahari key={x} x={x} y={y} s={s} />)}
+      <Rumput x={240} y={162} w="#6f9132" /><Rumput x={292} y={163} w="#6f9132" s={1.200} />
+    </>
+  ),
+  pinguin: (
+    <>
+      <path d="M0 104h36l10-26h30l8 26h92l14-34h40l12 34h70l8-20h34l6 20h40v66H0z" fill="#dcedf9" /><path d="M46 78h30l-8 12H54zM190 70h40l-10 14h-24zM312 84h34l-8 10h-20z" fill="#fff" />
+      <path d="M0 104h400v66H0z" fill="#9fd3ec" /><path d="M14 116h34M92 112h26M250 114h40M338 120h30" stroke="#d3f0fa" strokeWidth="4" strokeLinecap="round" />
+      <path d="M0 132q50-14 100-8t100 2 100-4 100 10v38H0z" fill="#f7fcff" /><path d="M0 132q50-14 100-8t100 2 100-4 100 10" stroke="#cfe4f2" strokeWidth="4" fill="none" />
+      <Cemara x={34} y={142} s={0.800} w="#a9c9de" /><Cemara x={60} y={146} s={0.600} w="#bcd6e7" /><Cemara x={366} y={144} s={0.850} w="#a9c9de" />
+      <g transform="translate(206 150)"><path d="M-40 0a40 38 0 0 1 80 0z" fill="#e4f1fa" /><path d="M-38-13h76M-30-26h60M-14-38v12M12-38v12M-24-26v13M22-26v13" stroke="#b4d0e4" strokeWidth="2.500" fill="none" /><path d="M-16 0v-10a16 16 0 0 1 32 0V0z" fill="#fff" stroke="#b4d0e4" strokeWidth="2.500" /><path d="M-9 0v-8a9 9 0 0 1 18 0v8z" fill="#5b7d9b" /></g>
+      {[[118, 152, 1], [138, 156, 0.750], [290, 154, 0.900]].map(([x, y, s]) => <g key={x} transform={di({ x, y, s })}><ellipse cy="-13" rx="10" ry="14" fill="#3a4f74" /><ellipse cy="-10" rx="7" ry="10.500" fill="#fff" /><path d="M-3-17h6l-3 4z" fill="#f7a21b" /><circle cx="-3.500" cy="-20" r="1.300" fill="#1b2a63" /><circle cx="3.500" cy="-20" r="1.300" fill="#1b2a63" /><path d="M-7 1h6M1 1h6" stroke="#f7a21b" strokeWidth="3" strokeLinecap="round" /></g>)}
+      <ellipse cx="326" cy="158" rx="18" ry="5" fill="#8fc8e4" /><path d="M320 154q8-14 18-4l5-4v9l-5-3q-8 6-18 2z" fill="#f58a6b" />
+    </>
+  ),
+  koala: (
+    <>
+      <path d="M0 90Q100 48 200 88T400 90v80H0z" fill="#ead3f3" /><path d="M0 116q100-30 200 0t200 0v54H0z" fill="#d5b3e8" />
+      <path d="M0 126q100-28 200 0t200 0M0 136q100-26 200 0t200 0" stroke="#bb8fd8" strokeWidth="4" strokeDasharray="2 8" strokeLinecap="round" fill="none" />
+      {[[70, 140, 1.100], [316, 138, 1.250], [196, 122, 0.650]].map(([x, y, s]) => <g key={x} transform={di({ x, y, s })}><path d="M-5 0q3-30-3-52l6-2q3 12 3 22 3-12 10-20l4 4Q6-34 6 0z" fill="#e9dccb" /><path d="M-1-10h5M-2-24h5" stroke="#c4b29b" strokeWidth="2.500" strokeLinecap="round" /><circle cx="-14" cy="-60" r="15" fill="#7fae95" /><circle cx="16" cy="-62" r="16" fill="#7fae95" /><circle cy="-74" r="19" fill="#9cc6ac" /><path d="M-18-52q-4 8-2 14M22-50q5 7 3 14M4-52q-2 8 1 13" stroke="#7fae95" strokeWidth="4" strokeLinecap="round" fill="none" /></g>)}
+      <path d="M0 148q100-16 200 0t200 0v22H0z" fill="#a7c98c" />
+      {[[14, 158], [34, 161], [110, 156], [130, 160], [150, 157], [226, 159], [246, 156], [266, 160], [364, 158], [386, 161]].map(([x, y]) => <g key={x} transform={`translate(${x} ${y})`}><path d="M0 6v-14M-5 6l-3-11M5 6l3-11" stroke="#5f9466" strokeWidth="2.500" strokeLinecap="round" /><path d="M0-9v-12M-8-6l-2-9M8-6l2-9" stroke="#8d5fc0" strokeWidth="6" strokeLinecap="round" strokeDasharray="1 5.500" /></g>)}
+      <Batu x={180} y={160} s={0.800} />
+    </>
+  ),
+  rusa: (
+    <>
+      <path d="M0 104Q100 80 200 102T400 104v66H0z" fill="#fbe0ae" />
+      <Pohon x={18} y={116} s={0.900} daun="#f8cd7c" tua="#f0b95e" /><Pohon x={102} y={112} s={0.750} daun="#f5b98a" tua="#eba370" /><Pohon x={168} y={114} s={0.950} daun="#f8cd7c" tua="#f0b95e" /><Pohon x={246} y={112} s={0.700} daun="#f5b98a" tua="#eba370" /><Pohon x={382} y={114} s={0.800} daun="#f5b98a" tua="#eba370" />
+      <path d="M0 130q100-18 200 0t200 0v40H0z" fill="#e8bf78" />
+      <Pohon x={58} y={142} s={1.300} daun="#ee8b4a" tua="#d9722f" /><Pohon x={312} y={140} s={1.350} daun="#f2b134" tua="#dc9a1c" /><Pohon x={354} y={144} s={0.950} daun="#d95f43" tua="#bf4a31" />
+      <path d="M0 152q100-14 200 0t200 0v18H0z" fill="#cf9a55" />
+      <g transform="translate(184 154)"><path d="M-34-16H30a8 8 0 0 1 0 16h-64z" fill="#9b6a3c" /><ellipse cx="-34" cy="-8" rx="6" ry="8" fill="#e3bd8c" /><ellipse cx="-34" cy="-8" rx="3" ry="4.200" fill="none" stroke="#b98a5c" strokeWidth="1.800" /><path d="M-16-11h22M-8-5h26" stroke="#7d5229" strokeWidth="2.200" strokeLinecap="round" /><path d="M8-16q-1-7 5-9 5 3 4 9z" fill="#6cae4a" /></g>
+      {[[116, 158, 0.900], [134, 162, 0.600], [252, 159, 1]].map(([x, y, s]) => <g key={x} transform={di({ x, y, s })}><path d="M-5 0h10l2 12H-7z" fill="#fff3dc" /><path d="M-15 1C-15-18 15-18 15 1z" fill="#d9503f" /><circle cx="-6" cy="-6" r="2.800" fill="#fff" /><circle cx="5" cy="-8" r="3.200" fill="#fff" /></g>)}
+      <Rumput x={24} y={162} w="#a8752f" /><Rumput x={90} y={163} w="#a8752f" s={0.900} /><Rumput x={284} y={163} w="#a8752f" s={1.100} /><Rumput x={388} y={162} w="#a8752f" />
+    </>
+  ),
 }
 
 /** Yang melayang di langit tiap dunia. Semuanya berhenti selama ayat dibacakan. */
@@ -159,6 +205,10 @@ const MELAYANG: Record<NamaHewan, ReactNode> = {
   panda: <>{kupu('#f5a05c', 'l-a')}{kupu('#f7a8c0', 'l-b')}</>,
   unta: <>{kupu('#9c88dd', 'l-b')}</>,
   gajah: <>{kupu('#f5a05c', 'l-a')}{kupu('#f26d8d', 'l-b')}</>,
+  singa: <>{surya}{lebah}</>,
+  pinguin: <>{surya}</>,
+  koala: <>{kupu('#f5a05c', 'l-a')}{kupu('#9c88dd', 'l-b')}</>,
+  rusa: <>{surya}</>,
 }
 
 export const Dunia = ({ siapa }: { siapa: NamaHewan }) => (
@@ -184,6 +234,10 @@ const MOTIF: Record<NamaHewan, ReactNode> = {
   panda: <path d="M0 0q-15-2-16 12Q-3 12 0 0zM0 0Q15-4 13-14 0-13 0 0z" />,
   unta: <path d="M4-13A13 13 0 1 0 13 6 11 11 0 0 1 4-13z" />,
   gajah: <path d="M-12 10Q-14-10 12-12 12 12-12 10z" />,
+  singa: <path d="M0-14 4-6 12-9 9-1 15 5 6 6 4 15-2 8-10 11-8 3-15-2-7-4-8-12-1-8z" />,
+  pinguin: <path d="M-1.800-13h3.600v26h-3.600zM10.360-8.060 12.160-4.940-10.360 8.060-12.160 4.940zM12.160 4.940 10.360 8.060-12.160-4.940-10.360-8.060z" />,
+  koala: <path d="M-2 13Q-17 3-10-13 1-4-2 13zM2 13Q17 3 10-13-1-4 2 13z" />,
+  rusa: <path d="M-10-2q0-8 8-9v-4h4v4q8 1 8 9zM-8 1H8q0 10-8 14-8-4-8-14z" />,
 }
 
 /** Motif pudar di panel bawah, supaya panelnya tidak polos. */

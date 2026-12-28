@@ -4,7 +4,7 @@ const b = await mulai()
 const gerak = (p) => p.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').map((a) => a.animationName + ':' + (a.effect.target.getAttribute('class') ?? '')))
 let buruk = 0; const lapor = (n, ok, ket = '') => { if (!ok) buruk++; console.log(ok ? 'LULUS' : 'GAGAL', n, ket) }
 const tugas = [
-  ...[['tirukan', 105, 0], ['bayangan', 109, 1]].map(([latihan, surah, dari]) => async () => {
+  ...[['tirukan', 104, 1], ['bayangan', 109, 1]].map(([latihan, surah, dari]) => async () => {
     const p = await buka(b, { width: 360, height: 740 }, { tanpaSuara: false, layar: { nama: 'main', surah, latihan, dari, ke: 1 } }); await p.getByRole('button', { name: 'Berhenti' }).waitFor({ timeout: 15000 }); await p.waitForTimeout(900); const saat = await gerak(p); const simak = await p.locator('.teman .kedip').count()
     await p.getByRole('button', { name: 'Berhenti' }).click(); await p.waitForTimeout(300); const sesudah = await gerak(p); lapor(`${latihan}: semua diam selama ayat dibacakan`, !saat.length && simak === 0 && sesudah.length > 0, `bergerak saat dibacakan: ${saat.length} ${saat.slice(0, 2)}, sesudahnya: ${sesudah.length}`)
   }),
