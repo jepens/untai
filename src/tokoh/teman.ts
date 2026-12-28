@@ -23,3 +23,5 @@ const TEMAN: Record<number, { siapa: NamaHewan; sebut: string }> = {
   114: { siapa: 'kelinci', sebut: 'Kelinci' },
 }
 export const teman = (surah: number) => TEMAN[surah] ?? TEMAN[1]
+/** undefined kalau bukan nama hewan. */
+export const sebutHewan = (siapa: NamaHewan) => Object.values(TEMAN).find((t) => t.siapa === siapa)?.sebut

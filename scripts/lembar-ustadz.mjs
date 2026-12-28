@@ -74,6 +74,7 @@ const D = tanya('D', [
   ['Hadiah', 'Setelah berlatih 6 ayat atau setor satu surah, anak memilih satu hiasan untuk tamannya, paling banyak sekali sehari. Tidak ada undian, papan peringkat, atau hukuman kalau tidak berlatih.'],
   ['Ucapan di aplikasi', '"Assalamualaikum", "Masyaallah, kamu bisa sendiri", "Alhamdulillah, ayat ini selesai", dan "Tidak apa-apa, kita ulangi lagi".'],
   ['Adab sebelum mulai', 'Saat ini belum ada anjuran seperti berwudu atau membaca taawuz sebelum berlatih. Kalau perlu ditambahkan, tuliskan kalimatnya.'],
+  ['Taman hadiah tiga dimensi', 'Isi taman sekarang tampak seperti boneka kecil yang bisa dilihat dari segala arah: anak, hewan, hiasan berwajah, dan sebuah masjid. Tidak ada ayat di layar ini. Beri tahu kalau ada yang kurang pantas.'],
 ])
 
 const isi = `<!doctype html><html lang="id"><meta charset="utf-8"><title>Lembar periksa Untai</title><style>

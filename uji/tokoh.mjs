@@ -14,6 +14,8 @@ const tugas = [
       const jeda = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); const kena = []; let jumlah = 0, titik = 0, ke = 0
       for (const [s, n] of Object.entries(S)) for (const latihan of ['tirukan', 'lengkapi', 'bayangan', 'sambung']) for (let dari = 0; dari < n - (latihan === 'sambung' ? 1 : 0); dari++) {
         history.pushState({ nama: 'main', surah: +s, latihan, dari, ke: ++ke }, ''); dispatchEvent(new PopStateEvent('popstate')); await jeda(); jumlah++
+        // Burung yang sedang hinggap dibekukan di awal geraknya, saat paling jauh dari tempatnya.
+        for (const a of document.getAnimations()) if (a.animationName === 'hinggap') { a.pause(); a.currentTime = 0 }
         // Lima titik di tiap manik, keping, dan arti: yang paling atas harus elemen itu sendiri.
         for (const m of document.querySelectorAll('.lubang.terisi .manik, .keping:not(.terpakai), .arti')) { const x = m.getBoundingClientRect(); for (const [a, c] of [[.5, .5], [.15, .5], [.85, .5], [.5, .15], [.5, .85]]) { const y = x.top + x.height * c; if (y < 0 || y > innerHeight) continue; titik++; const e = document.elementFromPoint(x.left + x.width * a, y); if (!m.contains(e) && !(e?.closest('.teman') && m.matches('.arti') && a === .15)) kena.push(`${latihan} ${s}:${dari + 1} ${e?.closest('[class]')?.getAttribute('class')}`) } }
       }

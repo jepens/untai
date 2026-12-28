@@ -292,7 +292,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .lubang.terisi .manik { background: var(--kapas); box-shadow: inset 0 0 0 4px var(--kunyit); color: var(--nila); }
 .lubang.baru .manik::after { content: ''; position: absolute; inset: -16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M14 14 6 6M86 86l8 8' stroke='%23f26d8d'/%3E%3Cpath d='M86 14l8-8M14 86l-8 8' stroke='%235fc3d8'/%3E%3Cpath d='M50 7V1M50 93v6M3 50H0M97 50h3' stroke='%23f7b718'/%3E%3C/svg%3E") center / 100% 100% no-repeat; opacity: 0; pointer-events: none; animation: percik 0.55s ease-out; }
 .lubang.baru .manik { animation: masuk 0.28s cubic-bezier(0.2, 1.5, 0.5, 1); }
-.manyar { position: absolute; z-index: 1; left: 50%; bottom: calc(100% - 6px); width: var(--burung); margin-left: calc(var(--burung) * -0.53); animation: hinggap 0.3s ease-out; }
+.manyar { position: absolute; z-index: 1; left: 50%; bottom: calc(100% - 6px); width: var(--burung); margin-left: calc(var(--burung) * -0.53); transform-origin: 50% 100%; animation: hinggap 0.3s ease-out; }
 .arti { justify-self: start; max-width: 40ch; margin-bottom: 8px; padding: 7px 14px; border-radius: 16px; background: var(--kapas); line-height: 1.35; text-wrap: pretty; }
 :is([data-padat='2'], [data-padat='3']) .arti { line-height: 1.3; }
 [data-padat='3'] .arti { font-size: 1rem; }
@@ -312,7 +312,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .kartu-baris .keping { width: 100%; height: auto; min-height: 48px; padding: 3px 14px; border-radius: 22px; font-size: var(--kartu); line-height: 1.7; white-space: normal; }
 :is([data-padat='2'], [data-padat='3']) .tombol { min-height: 48px; padding: 6px 18px; }
 
-/* Taman: kebun yang lebih lebar dari layar HP, digeser ke samping */
+/* Taman: pulau 3D yang bisa diputar. Di HP yang tidak sanggup, kebun 2D yang digeser ke samping. */
 .taman { position: relative; isolation: isolate; height: 100dvh; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); overflow: hidden; }
 .taman .atas p { font-weight: 700; font-size: 1.5rem; line-height: 1.2; overflow-wrap: anywhere; }
 .isi-taman { font-size: 1rem; line-height: 1.2; }
@@ -321,6 +321,23 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .kebun-gulir::-webkit-scrollbar { display: none; }
 .kebun { display: block; height: 100%; min-width: 100%; aspect-ratio: 2; }
 .kebun .kedip { animation: none; }
+/* Gambarnya menyambung 100px ke belakang judul. Angka ini sama dengan ATAS di taman3d/panggung.ts. */
+.kebun-bingkai:has(.kebun-3d) { isolation: isolate; }
+.kebun-3d { position: absolute; inset: -100px 0 0; z-index: -1; opacity: 0; }
+.kebun-3d.siap { opacity: 1; transition: opacity 0.5s; }
+.kebun-3d canvas { display: block; touch-action: none; cursor: grab; }
+.kebun-3d canvas:active { cursor: grabbing; }
+.taman::after { content: ''; position: fixed; inset: 0; z-index: -2; background: linear-gradient(#141c4e, #3a3f8f 48%, #8a6bb8); opacity: 0; transition: opacity 1s; }
+.taman.gelap::after { opacity: 1; }
+/* Judulnya di atas gambar, tetapi hanya tombol kembali yang menangkap sentuhan. */
+.taman .atas { position: relative; z-index: 1; color: var(--nila); transition: color 1s; pointer-events: none; }
+.taman .atas button { pointer-events: auto; }
+.taman.gelap .atas, .taman.gelap .atas * { color: var(--kapas); }
+.taman.gelap .atas svg { stroke: var(--kapas); }
+.menunggu-taman { position: absolute; inset: 40% 0 auto; text-align: center; animation: tumbuh 0.3s 0.5s both; }
+.sebutan { position: absolute; z-index: 1; padding: 3px 14px 4px; border-radius: 18px; background: var(--kapas); box-shadow: 0 3px 0 var(--kunyit); color: var(--nila); font-weight: 700; font-size: 1.125rem; line-height: 1.35; white-space: nowrap; pointer-events: none; transform: translate(-50%, -100%); animation: sebut 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.putar-taman { position: absolute; inset: auto 0 38px; display: flex; justify-content: space-between; padding: 0 10px; pointer-events: none; }
+.putar-taman .geser { position: static; pointer-events: auto; }
 .petak { cursor: pointer; }
 .petak > g { transform-box: fill-box; transform-origin: 50% 100%; }
 .tumbuh { animation: tumbuh 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) 0.4s both; }
@@ -434,9 +451,11 @@ progress::-moz-progress-bar { background: var(--daun); }
 @keyframes kepak { to { transform: scaleX(0.55); } }
 @keyframes naik { from { transform: translateY(260px); opacity: 0; } }
 @keyframes tumbuh { from { transform: scale(0); } }
+@keyframes sebut { from { transform: translate(-50%, -60%) scale(0.4); } }
 @keyframes nyala { 40% { transform: scale(1.5) rotate(18deg); } }
 @keyframes percik { 0% { opacity: 1; transform: scale(0.7); } 60% { opacity: 1; } 100% { opacity: 0; transform: scale(1.12); } }
-@keyframes hinggap { from { transform: translate(22px, -16px); } }
+/* Muncul di tempatnya sendiri. Kalau datang dari atas atau samping, burungnya sekejap menutupi kata di dekatnya. */
+@keyframes hinggap { from { transform: scale(0.3); } }
 @keyframes goyang { 25% { transform: translateX(-8px); } 50% { transform: translateX(7px); } 75% { transform: translateX(-4px); } }
 
 /* Tablet: kata dan tombol dibesarkan, karena anak sering memakainya dari jarak lebih jauh */

@@ -12,6 +12,9 @@ const uji = {
     const p = await buka(b, V, { luring: true, tanpaSuara: false }); await siap(p); await p.context().setOffline(true); await p.reload(); await p.getByRole('heading', { name: 'Untai' }).waitFor()
     await p.getByRole('button', { name: /Al-Ikhlas/ }).click(); await p.getByRole('button', { name: 'Mulai menirukan' }).click(); await p.getByText('Minta Ayah Bunda membacakan').waitFor(); await p.getByRole('button', { name: 'Ayat berikutnya' }).click()
   },
+  async 'tanpa internet: taman 3D tetap terbuka walaupun belum pernah dibuka'() {
+    const p = await buka(b, V, { luring: true }); await siap(p); await p.waitForFunction(async () => { for (const k of await caches.keys()) if ((await (await caches.open(k)).keys()).some((r) => /panggung/.test(r.url))) return true; return false }); await p.context().setOffline(true); await p.evaluate(() => history.pushState({ nama: 'taman' }, '')); await p.reload(); await p.locator('.kebun-3d.siap canvas').waitFor()
+  },
   async [`simpan ${SUARA} suara, matikan internet, suara tetap berputar, lalu hapus`]() {
     const p = await buka(b, V, { luring: true, tanpaSuara: false }); await siap(p); await p.getByRole('button', { name: 'Ayah Bunda' }).click(); await p.getByRole('button', { name: 'Simpan suara di HP ini' }).click()
     await p.getByText('Semua suara sudah tersimpan').waitFor({ timeout: 45000 })

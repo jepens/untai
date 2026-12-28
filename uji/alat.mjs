@@ -19,10 +19,12 @@ export const CONTOH = {
   'untai:murojaah': { 1: { tingkat: 1, jatuhTempo: hari(3), terakhir: hari(0) }, 114: { tingkat: 0, jatuhTempo: hari(0), terakhir: hari(-1) } }, 'untai:terakhir': { surah: 113, latihan: 'bayangan' },
 }
 /** Membuka layar tertentu langsung lewat riwayat browser. */
-export async function buka(b, viewport, { isi = {}, layar, skala = 1, atur, tanpaSuara = true, baru = false, luring = false } = {}) {
+export async function buka(b, viewport, { isi = {}, layar, skala = 1, atur, tanpaSuara = true, baru = false, luring = false, tanpa3d = false } = {}) {
   // Simpanan offline hanya dipasang untuk uji yang memerlukannya. Tanpa itu tiap halaman mengunduh seluruh aplikasi sekali lagi.
   const c = await b.newContext({ viewport, deviceScaleFactor: skala, hasTouch: true, serviceWorkers: luring ? 'allow' : 'block' })
   if (tanpaSuara) await c.route('**/*quranicaudio*/**', (r) => r.fulfill({ status: 404 }))
+  // HP tanpa kartu grafis yang layak: taman 2D yang tampil.
+  if (tanpa3d) await c.addInitScript(() => { const asli = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (jenis, ...a) { return jenis === 'webgl2' ? null : asli.call(this, jenis, ...a) } })
   if (atur) await atur(c)
   const p = await c.newPage(); p.setDefaultTimeout(10000); p.galat = []
   p.on('console', (m) => m.type() === 'error' && !/404|ERR_FAILED/.test(m.text()) && p.galat.push(m.text())); p.on('pageerror', (e) => p.galat.push(e.message))
@@ -33,3 +35,8 @@ export async function buka(b, viewport, { isi = {}, layar, skala = 1, atur, tanp
   await p.reload(); await p.evaluate(async () => { await Promise.all([document.fonts.load('500 32px "Scheherazade New"', 'بِسْمِ'), document.fonts.load('400 18px Andika'), document.fonts.load('700 18px Andika')]); await document.fonts.ready }); await p.waitForTimeout(250)
   return p
 }
+/** Taman kosong, ada hadiah, hadiah hari ini sudah dibuka, dan penuh. */
+export const SEMUA_HIASAN = ['balon', 'kincir', 'semangka', 'kereta', 'bungamatahari', 'katak', 'pesawat', 'pohonapel', 'sepeda', 'ikan', 'tenda', 'tulip', 'perahu', 'merpati', 'landak', 'payung', 'lentera', 'nanas', 'roket', 'rumahpohon', 'stroberi', 'ketupat', 'capung', 'kaktus']
+export const KEADAAN_TAMAN = { kosong: {}, kado: { 'untai:riwayat': { [hari(0)]: { ayat: 7, bantu: 0, detik: 1 } }, 'untai:taman': SEMUA_HIASAN.filter((n) => !['kincir', 'bungamatahari', 'pohonapel', 'rumahpohon'].includes(n)) }, sudah: { 'untai:riwayat': { [hari(0)]: { ayat: 7, bantu: 0, detik: 1, hadiah: true } }, 'untai:taman': ['balon'] }, penuh: { 'untai:taman': SEMUA_HIASAN } }
+/** Yang tidak muat di layar: [geser ke samping, geser ke bawah, tombol dan tulisan yang terpotong]. Hiasan yang bergoyang dihentikan di titik terjauhnya. */
+export const takMuat = (p, taman) => p.evaluate((taman) => { for (const a of document.getAnimations()) if (a.effect.getComputedTiming().iterations === Infinity) { a.pause(); a.currentTime = a.effect.getComputedTiming().duration / 2 } const luar = [...document.querySelectorAll(taman ? 'main button, main .ucapan, main .atas p, .isi-taman' : '.papan button, .langit button strong, .ajakan *')].filter((e) => e.checkVisibility()).map((e) => [e, e.getBoundingClientRect()]).filter(([e, x]) => x.left < -0.5 || x.right > innerWidth + 0.5 || x.top < -0.5 || x.bottom > innerHeight + 0.5 || e.scrollWidth > e.clientWidth + 1).map(([e]) => e.textContent || e.getAttribute('aria-label') || e.className); return [document.documentElement.scrollWidth - innerWidth, taman ? document.documentElement.scrollHeight - innerHeight : 0, luar.join('|')] }, taman)

@@ -15,6 +15,7 @@ import { Sarang } from './Sarang'
 
 /** Nama surah tidak boleh terpotong di tanda hubungnya: "An-Nas" tetap sebaris. */
 const Nama = ({ surah }: { surah: Surah }) => <span className="utuh">{surah.nama}</span>
+import { malam } from '../waktu'
 
 type Props = {
   anak: Anak
@@ -29,11 +30,6 @@ type Props = {
   onSetoran: (nomor: number) => void
   onAnak: () => void
   onOrtu: () => void
-}
-
-const malam = () => {
-  const jam = new Date().getHours()
-  return jam >= 18 || jam < 5
 }
 
 export function Beranda({ anak, bersaudara, simpanan, hari, hadiah, onTaman, onSurah, onSetoran, onAnak, onOrtu }: Props) {
